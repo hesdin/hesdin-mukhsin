@@ -24,7 +24,7 @@ const headlineSecond = headlineParts.slice(1).join(',').trim();
         </span>
         <span data-hero-location>{t.hero.location}</span>
       </div>
-      <h1 class="mt-6 max-w-3xl text-3xl tracking-tight text-[color:var(--text)] sm:text-4xl lg:text-5xl" data-hero-headline>
+      <h1 class="mt-6 max-w-3xl text-2xl tracking-tight text-[color:var(--text)] sm:text-4xl lg:text-5xl" data-hero-headline>
         {headlineSecond ? (
           <Fragment set:html={`${headlineFirst},<br>${headlineSecond}`} />
         ) : (
