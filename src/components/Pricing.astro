@@ -1,0 +1,67 @@
+---
+import { pricingContent } from '../data/pricing.js';
+import PricingCard from './ui/PricingCard.astro';
+import SectionTitle from './ui/SectionTitle.astro';
+
+const pricing = pricingContent.en;
+const webPackages = pricing.packages.filter(p => p.category === 'web');
+const mobilePackages = pricing.packages.filter(p => p.category === 'mobile');
+---
+
+<section id="pricing" class="py-20">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="max-w-2xl">
+      <SectionTitle title={pricing.title} />
+      <p class="mt-3 text-sm leading-6 text-[color:var(--text-muted)]" data-pricing-subtitle>
+        {pricing.subtitle}
+      </p>
+    </div>
+    <div class="mt-10 grid gap-6 lg:grid-cols-3">
+      {webPackages.map((item, index) => (
+        <PricingCard
+          name={item.name}
+          price={item.price}
+          highlighted={item.highlighted}
+          badge={item.badge}
+          features={item.features}
+          duration={item.duration}
+          revisions={item.revisions}
+          ctaLabel={item.ctaLabel}
+          ctaHref={item.ctaHref}
+        />
+      ))}
+    </div>
+    {pricing.mobileReveal && (
+      <div class="mt-8 flex flex-col items-center gap-3 rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] px-6 py-4 text-center">
+        <p class="text-sm text-[color:var(--text-muted)]" data-mobile-teaser>
+          {pricing.mobileReveal.teaser}
+        </p>
+        <button
+          type="button"
+          onclick="document.getElementById('mobile-packages')?.classList.toggle('hidden')"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-[color:var(--primary)] transition hover:opacity-80"
+        >
+          <span data-mobile-cta>{pricing.mobileReveal.cta}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4 transition-transform" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+      </div>
+    )}
+    <div id="mobile-packages" class="mt-6 hidden grid gap-6 lg:grid-cols-3">
+      {mobilePackages.map((item, index) => (
+        <PricingCard
+          name={item.name}
+          price={item.price}
+          highlighted={item.highlighted}
+          badge={item.badge}
+          features={item.features}
+          duration={item.duration}
+          revisions={item.revisions}
+          ctaLabel={item.ctaLabel}
+          ctaHref={item.ctaHref}
+        />
+      ))}
+    </div>
+  </div>
+</section>

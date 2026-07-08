@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+:root {
+  --background: #181818;
+  --foreground: #f4f4f5;
+  --bg: #181818;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-strong: #1f1f1f;
+  --surface-nav: rgba(24, 24, 24, 0.95);
+  --surface-frost: rgba(24, 24, 24, 0.75);
+  --text: #f4f4f5;
+  --text-muted: rgba(244, 244, 245, 0.65);
+  --text-subtle: rgba(244, 244, 245, 0.45);
+  --text-faint: rgba(244, 244, 245, 0.3);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-soft: rgba(255, 255, 255, 0.15);
+  --border-strong: rgba(255, 255, 255, 0.3);
+  --button-primary-bg: #f5f5f5;
+  --button-primary-text: #0b0b0b;
+  --button-primary-hover: #e6e6e6;
+  --button-secondary-bg: rgba(255, 255, 255, 0.05);
+  --button-secondary-border: rgba(255, 255, 255, 0.15);
+  --button-secondary-hover-bg: rgba(255, 255, 255, 0.1);
+  --button-secondary-hover-border: rgba(255, 255, 255, 0.3);
+  --chip-bg: rgba(255, 255, 255, 0.05);
+  --chip-border: rgba(255, 255, 255, 0.1);
+  --chip-text: rgba(244, 244, 245, 0.7);
+  --shadow-strong: rgba(0, 0, 0, 0.6);
+  --shadow-soft: rgba(0, 0, 0, 0.45);
+  --glow: rgba(255, 255, 255, 0.08);
+  --hero-line: rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --background: #f3f4f6;
+  --foreground: #0f0f12;
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --surface-strong: #f5f5f7;
+  --surface-nav: rgba(255, 255, 255, 0.92);
+  --surface-frost: rgba(255, 255, 255, 0.75);
+  --text: #0f0f12;
+  --text-muted: rgba(15, 15, 18, 0.65);
+  --text-subtle: rgba(15, 15, 18, 0.45);
+  --text-faint: rgba(15, 15, 18, 0.3);
+  --border: rgba(15, 15, 18, 0.12);
+  --border-soft: rgba(15, 15, 18, 0.18);
+  --border-strong: rgba(15, 15, 18, 0.28);
+  --button-primary-bg: #0f0f12;
+  --button-primary-text: #f7f7f9;
+  --button-primary-hover: #1f2024;
+  --button-secondary-bg: rgba(15, 15, 18, 0.04);
+  --button-secondary-border: rgba(15, 15, 18, 0.18);
+  --button-secondary-hover-bg: rgba(15, 15, 18, 0.08);
+  --button-secondary-hover-border: rgba(15, 15, 18, 0.28);
+  --chip-bg: rgba(15, 15, 18, 0.05);
+  --chip-border: rgba(15, 15, 18, 0.15);
+  --chip-text: rgba(15, 15, 18, 0.7);
+  --shadow-strong: rgba(0, 0, 0, 0.12);
+  --shadow-soft: rgba(0, 0, 0, 0.08);
+  --glow: rgba(0, 0, 0, 0.06);
+  --hero-line: rgba(0, 0, 0, 0.08);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1 {
+    font-weight: 800;
+  }
+
+  section {
+    scroll-margin-top: 6rem;
+  }
+}
+
+@layer utilities {
+  .fade-in {
+    animation: fade-in 0.8s ease-out both;
+  }
+
+  .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 10px;
+    width: 10px;
+    border-radius: 999px;
+    background: #0f0f12;
+    transform: translate3d(var(--x, 0), var(--y, 0), 0) translate(-50%, -50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 60;
+  }
+
+  [data-theme="dark"] .cursor-dot {
+    background: #ffffff;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .cursor-dot {
+      display: none;
+    }
+  }
+
+  .edge-fade {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      black 10%,
+      black 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      black 10%,
+      black 90%,
+      transparent 100%
+    );
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Marquee animation */
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Hamburger menu animation */
+.hamburger-lines {
+  width: 24px;
+  height: 14px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hamburger-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+#mobile-menu-btn.is-open .hamburger-line:first-child {
+  transform: translateY(6px) rotate(45deg);
+}
+
+#mobile-menu-btn.is-open .hamburger-line:last-child {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Mobile menu animation */
+.mobile-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease, padding 0.3s ease;
+  overflow: hidden;
+  padding: 0 1.5rem;
+}
+
+.mobile-menu.is-open {
+  grid-template-rows: 1fr;
+  padding: 1.5rem;
+}
+
+.mobile-menu > div {
+  overflow: hidden;
+}
+
+/* Gallery glass effect */
+.gallery-image-wrapper {
+  position: relative;
+}
+
+.gallery-image {
+  filter: brightness(0.7);
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.gallery-image-wrapper:hover .gallery-image {
+  filter: brightness(1);
+  transform: scale(1.02);
+}
+
+.gallery-overlay {
+  pointer-events: none;
+}
+
+.gallery-image-wrapper:hover .gallery-overlay {
+  opacity: 0;
+}
+
+/* Project image glass effect */
+.project-image {
+  filter: brightness(0.7);
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.group\/image:hover .project-image {
+  filter: brightness(1);
+  transform: scale(1.04);
+}
+
+.project-overlay {
+  pointer-events: none;
+}
+
+.group\/image:hover .project-overlay {
+  opacity: 0;
+}

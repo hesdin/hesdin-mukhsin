@@ -1,0 +1,226 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  image?: string;
+}
+
+const {
+  title = "Hesdin Mukhsin | Freelance Web Developer - Laravel, Vue.js, Flutter",
+  description = "Hesdin Mukhsin - Freelance web app developer based in Makassar, Indonesia. Helping businesses build secure, scalable digital systems with Laravel, Vue.js, Flutter, and modern web technologies. Available for remote work.",
+  canonical = "https://hesdinmukhsin.dev",
+  image = "/images/hesdin-photo.jpeg"
+} = Astro.props;
+
+const siteName = "Hesdin Mukhsin";
+const twitterHandle = "@edinmukhsin";
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="author" content="Hesdin Mukhsin" />
+    <meta name="keywords" content="Hesdin Mukhsin, hesdin mukhsin, freelance web developer, web app developer, Laravel developer, Vue.js developer, Flutter developer, remote developer, Indonesia web developer, Makassar developer, full stack developer, backend developer, mobile app developer, web developer Indonesia" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${canonical}${image}`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hesdin Mukhsin - Freelance Web Developer" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="profile:first_name" content="Hesdin" />
+    <meta property="profile:last_name" content="Mukhsin" />
+    <meta property="profile:username" content="hesdin" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonical} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={`${canonical}${image}`} />
+    <meta property="twitter:image:alt" content="Hesdin Mukhsin - Freelance Web Developer" />
+    <meta property="twitter:creator" content={twitterHandle} />
+    <meta property="twitter:site" content={twitterHandle} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="theme-color" content="#181818" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <style>
+      @font-face {
+        font-family: 'Geist Sans';
+        src: url('/fonts/Geist-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Geist Sans';
+        src: url('/fonts/Geist-Medium.woff2') format('woff2');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Geist Sans';
+        src: url('/fonts/Geist-SemiBold.woff2') format('woff2');
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Geist Sans';
+        src: url('/fonts/Geist-Bold.woff2') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Geist Mono';
+        src: url('/fonts/GeistMono-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+    </style>
+
+    <!-- Structured Data - Person -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": `${canonical}#person`,
+      "name": "Hesdin Mukhsin",
+      "alternateName": "Hesdin",
+      "url": canonical,
+      "image": {
+        "@type": "ImageObject",
+        "url": `${canonical}${image}`,
+        "width": "640",
+        "height": "640"
+      },
+      "jobTitle": "Freelance Web App Developer",
+      "description": description,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Makassar",
+        "addressRegion": "South Sulawesi",
+        "addressCountry": "ID"
+      },
+      "nationality": {
+        "@type": "Country",
+        "name": "Indonesia"
+      },
+      "email": "hesdinmukhsin@gmail.com",
+      "telephone": "+6285398737159",
+      "sameAs": [
+        "https://github.com/hesdin/",
+        "https://www.linkedin.com/in/hesdin-mukhsin/",
+        "https://x.com/edinmukhsin"
+      ],
+      "knowsAbout": [
+        "Web Development",
+        "Laravel",
+        "Vue.js",
+        "Flutter",
+        "Tailwind CSS",
+        "JavaScript",
+        "PHP",
+        "PostgreSQL",
+        "MySQL",
+        "Mobile App Development",
+        "Backend Development"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Web Development Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Custom System Development"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Backend Development"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mobile App Development"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Technology Consulting"
+            }
+          }
+        ]
+      }
+    })} />
+
+    <!-- Structured Data - Website -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": siteName,
+      "url": canonical,
+      "author": {
+        "@type": "Person",
+        "name": "Hesdin Mukhsin"
+      }
+    })} />
+  </head>
+  <body class="bg-[color:var(--bg)] text-[color:var(--text)] antialiased" style={`--font-geist-sans: 'Geist Sans', system-ui, -apple-system, sans-serif; --font-geist-mono: 'Geist Mono', monospace;`}>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <slot />
+    <script>
+      // Theme toggle
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const theme = stored || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <script>
+      // Language storage
+      (function() {
+        const stored = localStorage.getItem('language');
+        if (!stored) {
+          localStorage.setItem('language', 'en');
+        }
+      })();
+    </script>
+  </body>
+</html>

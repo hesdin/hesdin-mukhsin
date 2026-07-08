@@ -1,0 +1,64 @@
+---
+import { content } from '../data/content.js';
+import Button from './ui/Button.astro';
+import SectionTitle from './ui/SectionTitle.astro';
+
+const t = content.en;
+
+const icons = {
+  frontend: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-6 w-6">
+      <path d="M4 6h16v10H4z" />
+      <path d="M8 20h8" />
+      <path d="M9 10h6" />
+    </svg>`,
+  backend: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-6 w-6">
+      <path d="M4 7h16" />
+      <path d="M4 12h16" />
+      <path d="M4 17h16" />
+      <circle cx="8" cy="7" r="1.5" />
+      <circle cx="8" cy="12" r="1.5" />
+      <circle cx="8" cy="17" r="1.5" />
+    </svg>`,
+  design: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-6 w-6">
+      <path d="M5 19c4-6 7-9 14-14" />
+      <path d="M8 16l-3 3" />
+      <path d="M13 11l3 3" />
+      <path d="M7 7l4 4" />
+    </svg>`,
+  performance: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-6 w-6">
+      <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8Z" />
+    </svg>`,
+};
+---
+
+<section id="services" class="py-20">
+  <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1.1fr_1.4fr]">
+    <div class="space-y-6">
+      <SectionTitle title={t.services.title} />
+      <p class="text-sm leading-6 text-[color:var(--text-muted)]" data-services-description>
+        {t.services.description}
+      </p>
+      <Button href="#contact" variant="secondary" size="sm">
+        <span data-services-cta>{t.services.cta}</span>
+      </Button>
+    </div>
+    <div class="space-y-6">
+      {t.services.items.map((service, index) => (
+        <div class:list={[
+          'flex gap-4 pb-6',
+          index !== t.services.items.length - 1 ? 'border-b border-[color:var(--border)]' : ''
+        ]}>
+          <div class="mt-1 text-[color:var(--text-muted)]" set:html={icons[service.icon]} />
+          <div>
+            <h3 class="text-lg font-semibold text-[color:var(--text)]" data-service-title={index}>
+              {service.title}
+            </h3>
+            <p class="mt-2 text-sm leading-6 text-[color:var(--text-muted)]" data-service-description={index}>
+              {service.description}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

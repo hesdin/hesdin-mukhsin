@@ -1,0 +1,37 @@
+---
+import { content } from '../data/content.js';
+import Button from './ui/Button.astro';
+import SectionTitle from './ui/SectionTitle.astro';
+
+const t = content.en;
+---
+
+<section id="about" class="py-20">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[1fr_1.2fr]">
+    <div class="rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-4">
+      <img
+        src="/images/hesdin-photo.jpeg"
+        alt="Hesdin portrait"
+        width="640"
+        height="640"
+        class="h-auto w-full rounded-xl"
+      />
+    </div>
+    <div class="space-y-6">
+      <SectionTitle title={t.about.title} subtitle={t.about.subtitle} />
+      {t.about.paragraphs.map((paragraph, index) => (
+        <p class="text-sm leading-7 text-[color:var(--text-muted)]" data-about-paragraph={index}>
+          {paragraph}
+        </p>
+      ))}
+      <div class="flex flex-wrap gap-4">
+        <Button href={t.about.resumeUrl} variant="primary">
+          <span data-about-cta-primary>{t.about.ctaPrimary}</span>
+        </Button>
+        <Button href="#contact" variant="secondary">
+          <span data-about-cta-secondary>{t.about.ctaSecondary}</span>
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

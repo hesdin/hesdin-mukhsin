@@ -1,0 +1,117 @@
+---
+import { content } from '../data/content.js';
+import SectionTitle from './ui/SectionTitle.astro';
+
+const t = content.en;
+const defaultFeatured = t.projects.items[0];
+---
+
+<section id="projects" class="py-20">
+  <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1.1fr_1fr]">
+    <div>
+      <SectionTitle title={t.projects.title} />
+      <div class="mt-8 space-y-6">
+        <div class="space-y-4" id="project-details">
+          <h3 class="text-lg font-semibold text-[color:var(--text)]" id="project-title">
+            {defaultFeatured.title}
+          </h3>
+          <p class="text-sm leading-6 text-[color:var(--text-muted)]" id="project-description">
+            {defaultFeatured.description}
+          </p>
+          <a
+            href={defaultFeatured.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center rounded-md border border-[color:var(--button-secondary-border)] bg-[color:var(--button-secondary-bg)] px-3.5 py-1.5 text-xs font-semibold text-[color:var(--text)] transition hover:border-[color:var(--button-secondary-hover-border)] hover:bg-[color:var(--button-secondary-hover-bg)]"
+            id="project-cta"
+          >
+            {t.projects.featuredCta}
+          </a>
+        </div>
+        <div class="space-y-2">
+          {t.projects.items.map((project, index) => (
+            <div class:list={[
+              'border-b border-[color:var(--border)] pb-3',
+              project.title === defaultFeatured.title ? 'hidden' : ''
+            ]}>
+              <button
+                type="button"
+                onclick={`window.selectProject(${index})`}
+                class="w-full text-left text-base font-medium text-[color:var(--text)] transition hover:text-[color:var(--primary)]"
+                data-project-btn={index}
+              >
+                {project.title}
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center">
+      <a
+        href={defaultFeatured.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${t.projects.featuredCta} ${defaultFeatured.title}`}
+        class="group block w-full"
+        id="project-image-link"
+      >
+        <div class="group/image relative w-full overflow-hidden rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-2 shadow-[0_24px_80px_var(--shadow-strong)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_30px_90px_var(--shadow-strong)]" id="project-image-container">
+          <div class="relative overflow-hidden rounded-lg">
+            <img
+              src={defaultFeatured.image}
+              alt={defaultFeatured.title}
+              width="900"
+              height="560"
+              class="project-image h-[20rem] w-full object-cover transition duration-500 ease-out group-hover/image:scale-[1.04] md:h-[24rem]"
+              id="project-image"
+            />
+            <div class="absolute inset-0 bg-black/30 transition-opacity duration-300 project-overlay pointer-events-none"></div>
+          </div>
+          <div class="pointer-events-none absolute inset-x-4 bottom-4 rounded-lg bg-black/45 px-3 py-2 text-xs font-semibold text-white opacity-0 backdrop-blur-sm transition duration-300 group-hover/image:opacity-100">
+            {t.projects.featuredCta}
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { content } from '../data/content.js';
+
+  let currentIndex = 0;
+
+  window.selectProject = function(index) {
+    const t = content[window.currentLanguage || 'en'];
+    const project = t.projects.items[index];
+    if (!project) return;
+
+    currentIndex = index;
+
+    // Update details
+    const title = document.getElementById('project-title');
+    const desc = document.getElementById('project-description');
+    const cta = document.getElementById('project-cta');
+    const imageLink = document.getElementById('project-image-link');
+    const image = document.getElementById('project-image') as HTMLImageElement;
+
+    if (title) title.textContent = project.title;
+    if (desc) desc.textContent = project.description;
+    if (imageLink) imageLink.href = project.link;
+    if (image) image.src = project.image;
+
+    // Animate
+    const container = document.getElementById('project-image-container');
+    if (container) {
+      container.style.opacity = '0';
+      container.style.transform = 'translateY(8px)';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          container.style.opacity = '1';
+          container.style.transform = 'translateY(0)';
+        });
+      });
+    }
+  };
+</script>
