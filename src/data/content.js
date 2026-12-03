@@ -89,7 +89,7 @@ export const content = {
         {
           title: "SmartSchool Disdik Sulsel",
           description:
-            "A learning app for the South Sulawesi Provincial Education Office. Teachers write and manage questions, including math formulas and imports from Word, then build practice packages. Students take the exam online and get their score, ranking, and answer explanations. A separate part lets teachers upload broadcast lessons for the studio operator.",
+            "A question bank and online exam app for SmartSchool, a program of the South Sulawesi Provincial Education Office. Teachers write and manage questions, including math formulas and imports from Word, and build practice packages. Students take them online and get their score, ranking, and answer explanations. Teachers can also upload live lesson materials for the studio operator.",
           image: "/images/projects/smartschool.webp",
           link: "https://app-smartschooldisdik.sulselprov.go.id",
           tags: ["Government", "Education", "Online Exam"],
@@ -326,7 +326,7 @@ export const content = {
         {
           title: "SmartSchool Disdik Sulsel",
           description:
-            "Aplikasi belajar untuk Dinas Pendidikan Provinsi Sulawesi Selatan. Guru menulis dan mengelola soal, termasuk rumus matematika dan impor dari Word, lalu menyusun paket latihan. Siswa mengerjakan ujian secara online dan mendapat nilai, peringkat, serta pembahasan. Ada juga bagian untuk guru mengunggah materi siaran bagi operator studio.",
+            "Aplikasi bank soal dan ujian online untuk SmartSchool, program Dinas Pendidikan Provinsi Sulawesi Selatan. Guru menulis dan mengelola soal, termasuk rumus matematika dan impor dari Word, lalu menyusun paket latihan. Siswa mengerjakannya secara online dan mendapat nilai, peringkat, serta pembahasan. Guru juga bisa mengunggah materi Live untuk operator studio.",
           image: "/images/projects/smartschool.webp",
           link: "https://app-smartschooldisdik.sulselprov.go.id",
           tags: ["Pemerintahan", "Pendidikan", "Ujian Online"],
