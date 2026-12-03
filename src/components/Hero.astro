@@ -27,7 +27,8 @@ const techs = t.techStack.map((x) => x.name);
         data-i18n-headline="hero.headline"
       >
         <span>{first}{second ? '.' : ''}</span>
-        {second && <span class="hero-sub">{second}</span>}
+        {second && <br />}
+        {second && <span class="serif-italic hl">{second}</span>}
       </h1>
 
       <p style="--d:260ms" class="rise mt-7 max-w-xl text-lg leading-8 text-[color:var(--text-muted)]" data-i18n="hero.description">
