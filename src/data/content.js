@@ -27,7 +27,7 @@ export const content = {
     contactButton: "Contact",
     hero: {
       location: "Makassar, Indonesia",
-      headline: "Hi, I'm Hesdin. I build websites and apps for whatever you need.",
+      headline: "Hi, I'm Hesdin. I build websites and apps for you.",
       description:
         "Need a website, an app, or a system for your business, government office, organization, school, or personal project? I do the work myself, so you talk directly to the person building it, from the first idea until it is ready to use.",
       ctaPrimary: "Chat With Me",
@@ -95,12 +95,12 @@ export const content = {
           tags: ["Restaurant", "Membership", "Ordering"],
         },
         {
-          title: "Invest Project",
+          title: "naabsid",
           description:
-            "A platform that connects people who have funds with owners of business projects, using sharia principles and a transparent profit-sharing scheme.",
-          image: "/images/projects/investproject.webp",
-          link: "https://investproject.hesdin.cloud/",
-          tags: ["Investment", "Sharia", "Finance"],
+            "An online fashion store for women. Customers can browse the collection, add items to the cart, pay online, and track their orders. The shop owner manages orders and stock from one admin page.",
+          image: "/images/projects/naabsid.webp",
+          link: "https://naabs.id",
+          tags: ["Online Store", "Fashion", "Online Payment"],
         },
         {
           title: "Frame Update",
@@ -324,12 +324,12 @@ export const content = {
           tags: ["Restoran", "Member", "Pemesanan"],
         },
         {
-          title: "Invest Project",
+          title: "naabsid",
           description:
-            "Platform yang mempertemukan pemilik dana dengan pemilik project usaha, dengan prinsip syariah dan pembagian keuntungan yang transparan.",
-          image: "/images/projects/investproject.webp",
-          link: "https://investproject.hesdin.cloud/",
-          tags: ["Investasi", "Syariah", "Keuangan"],
+            "Toko online fashion wanita. Pelanggan bisa melihat koleksi, memasukkan ke keranjang, membayar online, dan memantau pesanannya. Pemilik toko mengelola pesanan dan stok dari satu halaman admin.",
+          image: "/images/projects/naabsid.webp",
+          link: "https://naabs.id",
+          tags: ["Toko Online", "Fashion", "Pembayaran Online"],
         },
         {
           title: "Frame Update",
