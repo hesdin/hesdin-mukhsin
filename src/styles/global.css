@@ -6,33 +6,32 @@
    Token names are kept compatible with the blog pages.
 ------------------------------------------------------------------- */
 :root {
-  --paper: #f3ede1;
-  --ink: #15120f;
+  --paper: #ffffff;
+  --ink: #0d0d0d;
   --accent: #ccff00;
-  --accent-text: #4d6b00;
-  --on-accent: #ffffff;
+  --accent-text: #2a7d00;
   --sky: #a8d8ff;
   --lavender: #cdbdff;
 
-  --bg: #f3ede1;
-  --background: #f3ede1;
-  --foreground: #15120f;
-  --surface: #fffaf0;
-  --surface-strong: #ece4d3;
-  --surface-nav: #fffaf0;
-  --text: #15120f;
-  --text-muted: rgba(21, 18, 15, 0.7);
-  --text-subtle: rgba(21, 18, 15, 0.5);
-  --text-faint: rgba(21, 18, 15, 0.3);
-  --border: rgba(21, 18, 15, 0.18);
-  --border-soft: rgba(21, 18, 15, 0.3);
-  --border-strong: #15120f;
-  --line: #15120f;
-  --button-primary-bg: #15120f;
-  --button-primary-text: #f3ede1;
-  --button-primary-hover: #2a2520;
-  --shadow-strong: rgba(21, 18, 15, 0.25);
-  --shadow-soft: rgba(21, 18, 15, 0.15);
+  --bg: #ffffff;
+  --background: #ffffff;
+  --foreground: #0d0d0d;
+  --surface: #ffffff;
+  --surface-strong: #f0f0e6;
+  --surface-nav: #ffffff;
+  --text: #0d0d0d;
+  --text-muted: rgba(13, 13, 13, 0.74);
+  --text-subtle: rgba(13, 13, 13, 0.55);
+  --text-faint: rgba(13, 13, 13, 0.3);
+  --border: rgba(13, 13, 13, 0.16);
+  --border-soft: rgba(13, 13, 13, 0.3);
+  --border-strong: #0d0d0d;
+  --line: #0d0d0d;
+  --button-primary-bg: #0d0d0d;
+  --button-primary-text: #ffffff;
+  --button-primary-hover: #2a2a2a;
+  --shadow-strong: rgba(13, 13, 13, 0.25);
+  --shadow-soft: rgba(13, 13, 13, 0.15);
   color-scheme: light;
 }
 
@@ -128,6 +127,19 @@
     font-size: 0.72rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
+  }
+
+  .hl {
+    color: var(--accent-text);
+  }
+
+  [data-theme="light"] .hl {
+    color: var(--text);
+    background: linear-gradient(transparent 58%, var(--accent) 58% 92%, transparent 92%);
+    padding: 0 0.12em;
+    margin: 0 -0.12em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   .serif-italic {

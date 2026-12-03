@@ -30,7 +30,7 @@ export function applyI18n(lang) {
     if (second) {
       el.appendChild(document.createElement('br'));
       const b = document.createElement('span');
-      b.className = 'serif-italic text-[color:var(--accent-text)]';
+      b.className = 'serif-italic hl';
       b.textContent = second;
       el.appendChild(b);
     }
