@@ -26,20 +26,20 @@ export const content = {
     ],
     contactButton: "Contact",
     hero: {
-      location: "Hesdin Mukhsin · Makassar, Indonesia",
-      headline: "Websites & apps for your business. Built simple, clear, and finished.",
+      location: "Makassar, Indonesia",
+      headline: "Hi, I'm Hesdin. I build websites and apps for your business.",
       description:
-        "Run a business or company and need a website, an app, or a system to make daily work easier? I help you from the first idea until it is ready to use, and I explain everything in plain language.",
-      ctaPrimary: "Get a Consultation",
+        "Need a website, an app, or a system to make your daily work easier? I do the work myself, so you talk directly to the person building it, from the first idea until it is ready to use.",
+      ctaPrimary: "Chat With Me",
       ctaSecondary: "See My Work",
       techLabel: "What I can build for you",
-      freelanceBadge: "Open for New Projects",
+      freelanceBadge: "Available for new projects",
       freelanceDescription:
-        "Everything is done online, from anywhere: websites, mobile apps, and systems for your daily operations. Tell me what you need and we will find the right solution together.",
+        "I work online, so wherever you are is fine. Tell me what you need, even in rough words, and we will figure out the right solution together.",
       hireMe: "Contact Me",
     },
     techStack: [
-      { name: "Company Website" },
+      { name: "Business Website" },
       { name: "Online Store" },
       { name: "Mobile App" },
       { name: "Ordering System" },
@@ -53,11 +53,11 @@ export const content = {
     services: {
       title: "How I Can Help You",
       description:
-        "Not sure what you need? That is fine. Here are the four main ways I help companies, businesses, and small shops go digital.",
+        "Not sure what you need? That is fine. These are the four main things I can help you with.",
       cta: "Ask Me",
       items: [
         {
-          title: "Websites & Systems Made for You",
+          title: "Websites & Systems for Your Business",
           description:
             "Still using Excel, paper notes, or chat groups to run your business? I build a website or system that fits the way you work, for example for orders, stock, reports, or customer data.",
           icon: "frontend",
@@ -153,10 +153,10 @@ export const content = {
     },
     about: {
       title: "About Me",
-      subtitle: "A freelancer who helps businesses go digital.",
+      subtitle: "Freelance web developer from Makassar.",
       paragraphs: [
-        "I help companies, business owners, and small shops turn manual work into a digital system that is tidy, safe, and easy to use.",
-        "I work remotely and always keep you updated in plain language, so you know what is being done and never have to worry.",
+        "Hi, I'm Hesdin, a freelance web developer from Makassar. I help business owners and small shops turn manual work into something digital that is tidy, safe, and easy to use.",
+        "I work remotely and keep you updated in plain language, so you always know what I am doing and never have to guess.",
       ],
       ctaPrimary: "Download My CV",
       resumeUrl: "/resume.pdf",
@@ -228,7 +228,7 @@ export const content = {
     footer: {
       brand: "Hesdin Mukhsin",
       description:
-        "Freelancer who builds websites, apps, and systems for companies and businesses, explained in plain language.",
+        "Hesdin, a freelance web developer who builds websites, apps, and systems for your business.",
       resumeCta: "My CV",
       contactTitle: "Contact me",
       menuTitle: "Menu",
@@ -255,20 +255,20 @@ export const content = {
     ],
     contactButton: "Hubungi",
     hero: {
-      location: "Hesdin Mukhsin · Makassar, Indonesia",
-      headline: "Website & aplikasi untuk bisnis Anda. Dibuat mudah, jelas, dan tuntas.",
+      location: "Makassar, Indonesia",
+      headline: "Halo, saya Hesdin. Saya bantu bikin website dan aplikasi untuk usaha Anda.",
       description:
-        "Punya usaha atau perusahaan dan butuh website, aplikasi, atau sistem untuk mempermudah pekerjaan? Saya bantu dari ide pertama sampai siap dipakai, dengan penjelasan yang mudah dimengerti.",
-      ctaPrimary: "Konsultasi Sekarang",
+        "Butuh website, aplikasi, atau sistem untuk mempermudah usaha Anda? Saya kerjakan sendiri, jadi Anda bicara langsung dengan orang yang membuatnya, dari ide pertama sampai siap dipakai.",
+      ctaPrimary: "Chat Saya",
       ctaSecondary: "Lihat Hasil Kerja",
       techLabel: "Yang bisa saya buatkan",
-      freelanceBadge: "Menerima Project Baru",
+      freelanceBadge: "Terima project baru",
       freelanceDescription:
-        "Semua dikerjakan online dari mana saja: website, aplikasi HP, sampai sistem untuk operasional bisnis. Ceritakan kebutuhan Anda, kita cari solusinya bersama.",
+        "Saya kerja online, jadi Anda di mana pun tidak masalah. Ceritakan saja kebutuhan Anda dengan bahasa sehari-hari, nanti kita cari solusinya bersama.",
       hireMe: "Hubungi Saya",
     },
     techStack: [
-      { name: "Website Perusahaan" },
+      { name: "Website Usaha" },
       { name: "Toko Online" },
       { name: "Aplikasi HP" },
       { name: "Sistem Pemesanan" },
@@ -282,11 +282,11 @@ export const content = {
     services: {
       title: "Apa yang Bisa Saya Bantu",
       description:
-        "Belum tahu butuh apa? Tidak masalah. Ini empat cara utama saya membantu perusahaan, bisnis, dan UMKM go digital.",
+        "Belum tahu butuh apa? Tidak masalah. Ini empat hal utama yang bisa saya bantu.",
       cta: "Tanya Saya",
       items: [
         {
-          title: "Website & Sistem Sesuai Kebutuhan",
+          title: "Website & Sistem untuk Usaha Anda",
           description:
             "Masih pakai Excel, catatan kertas, atau grup chat untuk mengurus bisnis? Saya buatkan website atau sistem yang cocok dengan cara kerja Anda, misalnya untuk pesanan, stok, laporan, atau data pelanggan.",
           icon: "frontend",
@@ -382,10 +382,10 @@ export const content = {
     },
     about: {
       title: "Tentang Saya",
-      subtitle: "Freelancer yang membantu bisnis go digital.",
+      subtitle: "Freelance web developer dari Makassar.",
       paragraphs: [
-        "Saya membantu perusahaan, pemilik bisnis, dan UMKM mengubah pekerjaan manual menjadi sistem digital yang rapi, aman, dan mudah dipakai.",
-        "Saya bekerja jarak jauh (remote) dan selalu memberi kabar perkembangan dengan bahasa yang mudah dipahami, jadi Anda tahu apa yang sedang dikerjakan dan tidak perlu khawatir.",
+        "Halo, saya Hesdin, freelance web developer dari Makassar. Saya membantu pemilik usaha dan UMKM mengubah pekerjaan manual menjadi sesuatu yang digital, rapi, aman, dan mudah dipakai.",
+        "Saya bekerja jarak jauh (remote) dan rutin memberi kabar dengan bahasa yang mudah dipahami, jadi Anda selalu tahu apa yang sedang saya kerjakan dan tidak perlu menebak-nebak.",
       ],
       ctaPrimary: "Unduh CV Saya",
       resumeUrl: "/resume.pdf",
@@ -457,7 +457,7 @@ export const content = {
     footer: {
       brand: "Hesdin Mukhsin",
       description:
-        "Freelancer yang membuatkan website, aplikasi, dan sistem untuk perusahaan dan bisnis, dengan penjelasan yang mudah dimengerti.",
+        "Hesdin, freelance web developer yang membuatkan website, aplikasi, dan sistem untuk usaha Anda.",
       resumeCta: "CV Saya",
       contactTitle: "Hubungi saya",
       menuTitle: "Menu",
