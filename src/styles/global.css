@@ -129,17 +129,17 @@
     text-transform: uppercase;
   }
 
-  .hl {
-    color: var(--accent-text);
-  }
-
-  [data-theme="light"] .hl {
-    color: var(--text);
-    background: linear-gradient(transparent 58%, var(--accent) 58% 92%, transparent 92%);
-    padding: 0 0.12em;
-    margin: 0 -0.12em;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
+  /* Calm, smaller second sentence under a big headline */
+  .hero-sub {
+    display: block;
+    margin-top: 0.9rem;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--text-muted);
   }
 
   .serif-italic {
