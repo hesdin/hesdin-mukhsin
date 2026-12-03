@@ -2,6 +2,10 @@ services:
   code-nginx:
     build: .
     container_name: code-nginx
-    ports:
-      - "8081:80"
     restart: unless-stopped
+    networks:
+      - nginx-proxy-network
+
+networks:
+  nginx-proxy-network:
+    external: true

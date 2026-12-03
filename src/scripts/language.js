@@ -2,7 +2,7 @@
 import { content } from '../data/content.js';
 import { pricingContent } from '../data/pricing.js';
 
-let currentLanguage = 'en';
+let currentLanguage = 'id';
 
 export function initLanguage() {
   const stored = localStorage.getItem('language');

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { content } from '../data/content.js';
 
 interface Props {
   title?: string;
@@ -9,7 +10,7 @@ interface Props {
 }
 
 const {
-  title = "Hesdin Mukhsin | Freelance Web Developer - Laravel, Vue.js, Flutter",
+  title = "Hesdin Mukhsin | Freelance Web Developer",
   description = "Hesdin Mukhsin - Freelance web app developer based in Makassar, Indonesia. Helping businesses build secure, scalable digital systems with Laravel, Vue.js, Flutter, and modern web technologies. Available for remote work.",
   canonical = "https://hesdinmukhsin.dev",
   image = "/images/hesdin-photo.jpeg"
@@ -205,21 +206,81 @@ const twitterHandle = "@edinmukhsin";
   <body class="bg-[color:var(--bg)] text-[color:var(--text)] antialiased" style={`--font-geist-sans: 'Geist Sans', system-ui, -apple-system, sans-serif; --font-geist-mono: 'Geist Mono', monospace;`}>
     <div class="cursor-dot" aria-hidden="true"></div>
     <slot />
-    <script>
-      // Theme toggle
+    <script is:inline>
       (function() {
         const stored = localStorage.getItem('theme');
         const theme = stored || 'dark';
         document.documentElement.setAttribute('data-theme', theme);
+
+        window.toggleTheme = function() {
+          const current = document.documentElement.getAttribute('data-theme');
+          const next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+
+          const darkIcons = document.querySelectorAll('.theme-icon-dark');
+          const lightIcons = document.querySelectorAll('.theme-icon-light');
+          darkIcons.forEach(icon => icon.classList.toggle('hidden', next !== 'dark'));
+          lightIcons.forEach(icon => icon.classList.toggle('hidden', next !== 'light'));
+        };
+
+        if (theme === 'light') {
+          document.querySelectorAll('.theme-icon-dark').forEach(icon => icon.classList.add('hidden'));
+          document.querySelectorAll('.theme-icon-light').forEach(icon => icon.classList.remove('hidden'));
+        }
       })();
     </script>
-    <script>
-      // Language storage
+    <script is:inline>
       (function() {
         const stored = localStorage.getItem('language');
         if (!stored) {
-          localStorage.setItem('language', 'en');
+          localStorage.setItem('language', 'id');
         }
+      })();
+    </script>
+    <script type="application/json" id="navbar-nav-en" set:html={JSON.stringify(content.en.navLinks)}></script>
+    <script type="application/json" id="navbar-nav-id" set:html={JSON.stringify(content.id.navLinks)}></script>
+    <script type="application/json" id="navbar-contact" set:html={JSON.stringify({ en: content.en.contactButton, id: content.id.contactButton })}></script>
+    <script is:inline>
+      (function() {
+        var langNavEn = JSON.parse(document.getElementById('navbar-nav-en').textContent);
+        var langNavId = JSON.parse(document.getElementById('navbar-nav-id').textContent);
+        var langContact = JSON.parse(document.getElementById('navbar-contact').textContent);
+
+        window.currentLanguage = localStorage.getItem('language') || 'id';
+
+        function syncLanguageUI(lang) {
+          var navLinks = lang === 'en' ? langNavEn : langNavId;
+          document.querySelectorAll('[data-lang-nav]').forEach(function(el) {
+            var idx = parseInt(el.getAttribute('data-lang-nav'));
+            if (navLinks[idx]) el.textContent = navLinks[idx].label;
+          });
+          document.querySelectorAll('[data-lang-btn]').forEach(function(btn) {
+            var btnLang = btn.getAttribute('data-lang-btn');
+            btn.className = btnLang === lang
+              ? 'rounded-md px-2.5 py-1 transition bg-[color:var(--button-primary-bg)] text-[color:var(--button-primary-text)]'
+              : 'rounded-md px-2.5 py-1 transition hover:text-[color:var(--text)]';
+          });
+          document.querySelectorAll('[data-lang-btn-mobile]').forEach(function(btn) {
+            var btnLang = btn.getAttribute('data-lang-btn-mobile');
+            btn.className = btnLang === lang
+              ? 'rounded-md px-2.5 py-1 transition bg-[color:var(--button-primary-bg)] text-[color:var(--button-primary-text)]'
+              : 'rounded-md px-2.5 py-1 transition hover:text-[color:var(--text)]';
+          });
+          document.querySelectorAll('[data-contact-button]').forEach(function(btn) {
+            btn.textContent = langContact[lang];
+          });
+        }
+
+        syncLanguageUI(window.currentLanguage);
+
+        window.setLanguage = function(lang) {
+          if (lang !== 'en' && lang !== 'id') return;
+          window.currentLanguage = lang;
+          localStorage.setItem('language', lang);
+          syncLanguageUI(lang);
+          window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang } }));
+        };
       })();
     </script>
   </body>

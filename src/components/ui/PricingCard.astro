@@ -56,7 +56,12 @@ const {
   <div class="mt-auto pt-4">
     <a
       href={ctaHref}
-      class="inline-flex w-full items-center justify-center rounded-md border border-[color:var(--border-soft)] bg-[color:var(--surface-nav)] px-4 py-2 text-sm font-semibold text-[color:var(--text)] transition hover:border-[color:var(--border-strong)]"
+      class:list={[
+        'inline-flex w-full items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition',
+        highlighted
+          ? 'border border-transparent bg-white text-black hover:bg-gray-200'
+          : 'border border-[color:var(--border-soft)] bg-[color:var(--surface-nav)] text-[color:var(--text)] hover:border-[color:var(--border-strong)]',
+      ]}
       target="_blank"
       rel="noreferrer"
     >

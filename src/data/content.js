@@ -1,22 +1,25 @@
 export const content = {
   en: {
     navLinks: [
-      { label: "Home", href: "#home" },
-      { label: "Services", href: "#services" },
-      { label: "Projects", href: "#projects" },
-      { label: "Designs", href: "#gallery" },
-      { label: "About", href: "#about" },
-      { label: "FAQs", href: "#faq" },
+      { label: "Home", href: "/" },
+      { label: "Services", href: "/#services" },
+      { label: "Projects", href: "/#projects" },
+      { label: "Blog", href: "/blog" },
+      { label: "About", href: "/#about" },
     ],
     contactButton: "Contact",
     hero: {
       location: "Makassar, Indonesia",
-      headline: "I'm Hesdin Mukhsin, Freelance Web App Developer",
+      headline: "I'm Hesdin Mukhsin. Freelance Web Developer.",
       description:
         "Technical partner for corporations, business owners, and SMEs in building web apps and digital systems that are secure, reliable, and ready to scale.",
       ctaPrimary: "Start a Project",
       ctaSecondary: "See My Work",
       techLabel: "Technologies I use",
+      freelanceBadge: "Available for Freelance",
+      freelanceDescription:
+        "Open for remote projects — web apps, mobile apps, and system consulting. Let's build something great together.",
+      hireMe: "Hire Me",
     },
     techStack: [
       { name: "JavaScript" },
@@ -32,6 +35,10 @@ export const content = {
       { name: "Git" },
       { name: "GitHub" },
       { name: "WordPress" },
+      { name: "Golang" },
+      { name: "Svelte" },
+      { name: "React" },
+      { name: "Astro" },
     ],
     services: {
       title: "Services Offered",
@@ -220,25 +227,37 @@ export const content = {
       copyright:
         "Copyright © 2026 Hesdin - All rights reserved || Designed By: Hesdin",
     },
+    blog: {
+      title: "Blog",
+      subtitle: "Thoughts on web development, tools, and tech.",
+      backLink: "← Back to Blog",
+      shareTitle: "Share this article",
+      shareButton: "Share",
+      copied: "Copied!",
+      codeCopied: "Copied!",
+    },
   },
   id: {
     navLinks: [
-      { label: "Beranda", href: "#home" },
-      { label: "Layanan", href: "#services" },
-      { label: "Proyek", href: "#projects" },
-      { label: "Desain", href: "#gallery" },
-      { label: "Tentang", href: "#about" },
-      { label: "FAQ", href: "#faq" },
+      { label: "Beranda", href: "/" },
+      { label: "Layanan", href: "/#services" },
+      { label: "Project", href: "/#projects" },
+      { label: "Blog", href: "/blog" },
+      { label: "Tentang", href: "/#about" },
     ],
     contactButton: "Hubungi",
     hero: {
       location: "Makassar, Indonesia",
-      headline: "Saya Hesdin Mukhsin, Freelance Web App Developer",
+      headline: "Saya Hesdin Mukhsin. Freelance Web Developer.",
       description:
         "Partner teknis untuk korporasi, pemilik bisnis, dan UMKM dalam membangun web app serta sistem digital yang aman, andal, dan siap skala besar.",
-      ctaPrimary: "Mulai Proyek",
+      ctaPrimary: "Mulai Project",
       ctaSecondary: "Lihat Karya",
       techLabel: "Teknologi yang saya gunakan",
+      freelanceBadge: "Freelance Kerja Remote",
+      freelanceDescription:
+        "Terbuka untuk project remote — web app, mobile app, dan konsultasi sistem. Mari bangun sesuatu yang hebat bersama.",
+      hireMe: "Hubungi Saya",
     },
     techStack: [
       { name: "JavaScript" },
@@ -254,6 +273,10 @@ export const content = {
       { name: "Git" },
       { name: "GitHub" },
       { name: "WordPress" },
+      { name: "Golang" },
+      { name: "Svelte" },
+      { name: "React" },
+      { name: "Astro" },
     ],
     services: {
       title: "Layanan yang Ditawarkan",
@@ -302,7 +325,7 @@ export const content = {
         {
           title: "Invest Project",
           description:
-            "Invest Project adalah platform investasi proyek bisnis syariah yang mempertemukan pemodal dengan penerbit proyek melalui listing project, proposal, serta skema akad dan bagi hasil yang transparan.",
+            "Invest Project adalah platform investasi project bisnis syariah yang mempertemukan pemodal dengan penerbit project melalui listing project, proposal, serta skema akad dan bagi hasil yang transparan.",
           image: "/images/projects/investproject.webp",
           link: "https://investproject.hesdin.cloud/",
           tags: ["Fintech", "Syariah", "Investment"],
@@ -441,6 +464,15 @@ export const content = {
       menuTitle: "Menu",
       copyright:
         "Copyright © 2026 Hesdin - All rights reserved || Designed By: Hesdin",
+    },
+    blog: {
+      title: "Blog",
+      subtitle: "Tulisan tentang web development, tools, dan teknologi.",
+      backLink: "← Kembali ke Blog",
+      shareTitle: "Bagikan artikel ini",
+      shareButton: "Bagikan",
+      copied: "Tersalin!",
+      codeCopied: "Tersalin!",
     },
   },
 };

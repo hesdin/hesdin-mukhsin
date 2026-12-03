@@ -34,68 +34,9 @@ import Footer from '../components/Footer.astro';
   import { pricingContent } from '../data/pricing.js';
 
   // Language management
-  window.currentLanguage = localStorage.getItem('language') || 'en';
-
-  window.setLanguage = function(lang) {
-    if (lang !== 'en' && lang !== 'id') return;
-    window.currentLanguage = lang;
-    localStorage.setItem('language', lang);
-    updateLanguageButtons();
-    updateContent();
-  };
-
-  window.toggleTheme = function() {
-    const current = document.documentElement.getAttribute('data-theme');
-    const next = current === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    updateThemeIcons();
-  };
-
-  function updateThemeIcons() {
-    const theme = document.documentElement.getAttribute('data-theme');
-    const darkIcons = document.querySelectorAll('.theme-icon-dark');
-    const lightIcons = document.querySelectorAll('.theme-icon-light');
-
-    darkIcons.forEach(icon => {
-      icon.classList.toggle('hidden', theme !== 'dark');
-    });
-    lightIcons.forEach(icon => {
-      icon.classList.toggle('hidden', theme !== 'light');
-    });
-  }
-
-  function updateLanguageButtons() {
-    const lang = window.currentLanguage;
-    document.querySelectorAll('[data-lang-btn]').forEach(btn => {
-      const btnLang = btn.getAttribute('data-lang-btn');
-      if (btnLang === lang) {
-        btn.className = 'rounded-md px-2.5 py-1 transition bg-[color:var(--button-primary-bg)] text-[color:var(--button-primary-text)]';
-      } else {
-        btn.className = 'rounded-md px-2.5 py-1 transition hover:text-[color:var(--text)]';
-      }
-    });
-    document.querySelectorAll('[data-lang-btn-mobile]').forEach(btn => {
-      const btnLang = btn.getAttribute('data-lang-btn-mobile');
-      if (btnLang === lang) {
-        btn.className = 'rounded-md px-2.5 py-1 transition bg-[color:var(--button-primary-bg)] text-[color:var(--button-primary-text)]';
-      } else {
-        btn.className = 'rounded-md px-2.5 py-1 transition hover:text-[color:var(--text)]';
-      }
-    });
-  }
-
   function updateContent() {
     const t = content[window.currentLanguage];
     const pricing = pricingContent[window.currentLanguage];
-
-    // Update nav links
-    document.querySelectorAll('[data-lang-nav]').forEach(el => {
-      const index = parseInt(el.getAttribute('data-lang-nav'));
-      if (t.navLinks[index]) {
-        el.textContent = t.navLinks[index].label;
-      }
-    });
 
     // Update hero section
     const heroLocation = document.querySelector('[data-hero-location]');
@@ -103,9 +44,9 @@ import Footer from '../components/Footer.astro';
 
     const heroHeadline = document.querySelector('[data-hero-headline]');
     if (heroHeadline) {
-      const parts = t.hero.headline.split(',');
+      const parts = t.hero.headline.split('.');
       heroHeadline.innerHTML = parts.length > 1
-        ? `${parts[0]},<br>${parts.slice(1).join(',').trim()}`
+        ? `${parts[0]}.<br><span style="color: var(--text-muted); white-space: nowrap">${parts.slice(1).join('.').trim()}</span>`
         : t.hero.headline;
     }
 
@@ -120,6 +61,15 @@ import Footer from '../components/Footer.astro';
 
     const heroTechLabel = document.querySelector('[data-hero-tech-label]');
     if (heroTechLabel) heroTechLabel.textContent = t.hero.techLabel;
+
+    const freelancerBadge = document.querySelector('[data-hero-freelance-badge]');
+    if (freelancerBadge) freelancerBadge.textContent = t.hero.freelanceBadge;
+
+    const freelanceDesc = document.querySelector('[data-hero-freelance-description]');
+    if (freelanceDesc) freelanceDesc.textContent = t.hero.freelanceDescription;
+
+    const hireMe = document.querySelector('[data-hero-hire-me]');
+    if (hireMe) hireMe.textContent = t.hero.hireMe;
 
     // Update tech stack
     document.querySelectorAll('[data-tech-item]').forEach(el => {
@@ -275,15 +225,11 @@ import Footer from '../components/Footer.astro';
 
     const footerCopyright = document.querySelector('[data-footer-copyright]');
     if (footerCopyright) footerCopyright.textContent = t.footer.copyright;
-
-    // Update contact button
-    const contactButton = document.querySelector('[data-contact-button]');
-    if (contactButton) contactButton.textContent = t.contactButton;
   }
 
   // Initialize
-  updateLanguageButtons();
-  updateThemeIcons();
+  updateContent();
+  window.addEventListener('languageChanged', () => updateContent());
 
   // Custom cursor
   (function initCursor() {
@@ -319,8 +265,14 @@ import Footer from '../components/Footer.astro';
       dot.style.opacity = '0';
     }
 
+    function handleClick() {
+      dot.classList.add('is-clicked');
+      setTimeout(() => dot.classList.remove('is-clicked'), 400);
+    }
+
     window.addEventListener('mousemove', handleMove);
     window.addEventListener('mouseleave', handleLeave);
+    window.addEventListener('click', handleClick);
     rafId = requestAnimationFrame(update);
   })();
 </script>
