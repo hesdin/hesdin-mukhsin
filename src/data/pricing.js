@@ -34,7 +34,7 @@ export const pricingContent = {
         category: "web",
         features: [
           "6-10 halaman",
-          "Desain khusus untuk bisnis Anda (bukan template)",
+          "Desain khusus sesuai kebutuhan Anda (bukan template)",
           "Nyaman di semua perangkat dan cepat dibuka",
           "Pengaturan agar lebih mudah ditemukan di Google",
           "Animasi halus agar tampil menarik",
@@ -160,7 +160,7 @@ export const pricingContent = {
         category: "web",
         features: [
           "6-10 pages",
-          "Custom design for your business (not a template)",
+          "Custom design for your needs (not a template)",
           "Comfortable on every device and quick to open",
           "Setup to be easier to find on Google",
           "Smooth animations for an attractive look",

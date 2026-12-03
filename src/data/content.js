@@ -27,9 +27,9 @@ export const content = {
     contactButton: "Contact",
     hero: {
       location: "Makassar, Indonesia",
-      headline: "Hi, I'm Hesdin. I build websites and apps for your business.",
+      headline: "Hi, I'm Hesdin. I build websites and apps for whatever you need.",
       description:
-        "Need a website, an app, or a system to make your daily work easier? I do the work myself, so you talk directly to the person building it, from the first idea until it is ready to use.",
+        "Need a website, an app, or a system for your business, government office, organization, school, or personal project? I do the work myself, so you talk directly to the person building it, from the first idea until it is ready to use.",
       ctaPrimary: "Chat With Me",
       ctaSecondary: "See My Work",
       techLabel: "What I can build for you",
@@ -39,7 +39,7 @@ export const content = {
       hireMe: "Contact Me",
     },
     techStack: [
-      { name: "Business Website" },
+      { name: "Website" },
       { name: "Online Store" },
       { name: "Mobile App" },
       { name: "Ordering System" },
@@ -57,9 +57,9 @@ export const content = {
       cta: "Ask Me",
       items: [
         {
-          title: "Websites & Systems for Your Business",
+          title: "Websites & Systems for Your Needs",
           description:
-            "Still using Excel, paper notes, or chat groups to run your business? I build a website or system that fits the way you work, for example for orders, stock, reports, or customer data.",
+            "Still using Excel, paper notes, or chat groups to get work done? I build a website or system that fits the way you work, whether for a business, a government office, or an organization: orders, stock, reports, service requests, or data records.",
           icon: "frontend",
         },
         {
@@ -155,7 +155,7 @@ export const content = {
       title: "About Me",
       subtitle: "Freelance web developer from Makassar.",
       paragraphs: [
-        "Hi, I'm Hesdin, a freelance web developer from Makassar. I help business owners and small shops turn manual work into something digital that is tidy, safe, and easy to use.",
+        "Hi, I'm Hesdin, a freelance web developer from Makassar. I help business owners, government offices, organizations, and individuals turn manual work into something digital that is tidy, safe, and easy to use.",
         "I work remotely and keep you updated in plain language, so you always know what I am doing and never have to guess.",
       ],
       ctaPrimary: "Download My CV",
@@ -169,12 +169,12 @@ export const content = {
         {
           question: "I don't understand technology. Can we still work together?",
           answer:
-            "Of course. Just tell me about your problem or what your business needs, in everyday words. I take care of the technical side and explain it in a way that is easy to follow.",
+            "Of course. Just tell me about your problem or what you need, in everyday words. I take care of the technical side and explain it in a way that is easy to follow.",
         },
         {
           question: "What is the difference between a website and an app?",
           answer:
-            "A website opens in a browser (Chrome, Safari) and suits a company profile, a catalog, or an online store. A phone app is installed from the Play Store or App Store and suits things your customers use often. If you are unsure, we first decide which one fits best and costs less.",
+            "A website opens in a browser (Chrome, Safari) and suits a profile site, an information page, a catalog, or an online store. A phone app is installed from the Play Store or App Store and suits things your customers use often. If you are unsure, we first decide which one fits best and costs less.",
         },
         {
           question: "How much does it cost and how long does it take?",
@@ -189,7 +189,7 @@ export const content = {
         {
           question: "Can you fix or extend a system I already have?",
           answer:
-            "Yes. If your website or system is slow, messy, or missing features, I can improve or extend it without disturbing your business operations.",
+            "Yes. If your website or system is slow, messy, or missing features, I can improve or extend it without disturbing your daily operations.",
         },
         {
           question: "What if something goes wrong after it is finished?",
@@ -212,7 +212,7 @@ export const content = {
         subject: "I'm interested in",
         subjectPlaceholder: "Choose a topic",
         subjectOptions: [
-          "A company / business website",
+          "A website (business, office, organization, or personal)",
           "An online store",
           "A system for daily operations (orders, stock, reports)",
           "A phone app (Android & iPhone)",
@@ -228,7 +228,7 @@ export const content = {
     footer: {
       brand: "Hesdin Mukhsin",
       description:
-        "Hesdin, a freelance web developer who builds websites, apps, and systems for your business.",
+        "Hesdin, a freelance web developer who builds websites, apps, and systems for whatever you need.",
       resumeCta: "My CV",
       contactTitle: "Contact me",
       menuTitle: "Menu",
@@ -237,7 +237,7 @@ export const content = {
     },
     blog: {
       title: "Blog",
-      subtitle: "Simple tips for business owners who want to go digital.",
+      subtitle: "Simple tips for anyone who needs a website, an app, or a digital system.",
       backLink: "← Back to Blog",
       shareTitle: "Share this article",
       shareButton: "Share",
@@ -256,9 +256,9 @@ export const content = {
     contactButton: "Hubungi",
     hero: {
       location: "Makassar, Indonesia",
-      headline: "Halo, saya Hesdin. Saya bantu bikin website dan aplikasi untuk usaha Anda.",
+      headline: "Halo, saya Hesdin. Saya bantu bikin website dan aplikasi sesuai kebutuhan Anda.",
       description:
-        "Butuh website, aplikasi, atau sistem untuk mempermudah usaha Anda? Saya kerjakan sendiri, jadi Anda bicara langsung dengan orang yang membuatnya, dari ide pertama sampai siap dipakai.",
+        "Butuh website, aplikasi, atau sistem untuk usaha, instansi pemerintahan, organisasi, sekolah, atau keperluan pribadi? Saya kerjakan sendiri, jadi Anda bicara langsung dengan orang yang membuatnya, dari ide pertama sampai siap dipakai.",
       ctaPrimary: "Chat Saya",
       ctaSecondary: "Lihat Hasil Kerja",
       techLabel: "Yang bisa saya buatkan",
@@ -268,7 +268,7 @@ export const content = {
       hireMe: "Hubungi Saya",
     },
     techStack: [
-      { name: "Website Usaha" },
+      { name: "Website" },
       { name: "Toko Online" },
       { name: "Aplikasi HP" },
       { name: "Sistem Pemesanan" },
@@ -286,9 +286,9 @@ export const content = {
       cta: "Tanya Saya",
       items: [
         {
-          title: "Website & Sistem untuk Usaha Anda",
+          title: "Website & Sistem sesuai Kebutuhan Anda",
           description:
-            "Masih pakai Excel, catatan kertas, atau grup chat untuk mengurus bisnis? Saya buatkan website atau sistem yang cocok dengan cara kerja Anda, misalnya untuk pesanan, stok, laporan, atau data pelanggan.",
+            "Masih pakai Excel, catatan kertas, atau grup chat untuk mengurus pekerjaan? Saya buatkan website atau sistem yang cocok dengan cara kerja Anda, baik untuk bisnis, instansi pemerintahan, maupun organisasi: pesanan, stok, laporan, layanan masyarakat, atau pendataan.",
           icon: "frontend",
         },
         {
@@ -384,7 +384,7 @@ export const content = {
       title: "Tentang Saya",
       subtitle: "Freelance web developer dari Makassar.",
       paragraphs: [
-        "Halo, saya Hesdin, freelance web developer dari Makassar. Saya membantu pemilik usaha dan UMKM mengubah pekerjaan manual menjadi sesuatu yang digital, rapi, aman, dan mudah dipakai.",
+        "Halo, saya Hesdin, freelance web developer dari Makassar. Saya membantu pemilik usaha, instansi pemerintahan, organisasi, dan perorangan mengubah pekerjaan manual menjadi sesuatu yang digital, rapi, aman, dan mudah dipakai.",
         "Saya bekerja jarak jauh (remote) dan rutin memberi kabar dengan bahasa yang mudah dipahami, jadi Anda selalu tahu apa yang sedang saya kerjakan dan tidak perlu menebak-nebak.",
       ],
       ctaPrimary: "Unduh CV Saya",
@@ -398,12 +398,12 @@ export const content = {
         {
           question: "Saya tidak paham teknologi, apa tetap bisa bekerja sama?",
           answer:
-            "Tentu bisa. Anda cukup ceritakan masalah atau kebutuhan bisnis Anda dengan bahasa sehari-hari. Urusan teknis saya yang atur, dan saya jelaskan dengan cara yang mudah diikuti.",
+            "Tentu bisa. Anda cukup ceritakan masalah atau kebutuhan Anda dengan bahasa sehari-hari. Urusan teknis saya yang atur, dan saya jelaskan dengan cara yang mudah diikuti.",
         },
         {
           question: "Apa bedanya website dan aplikasi?",
           answer:
-            "Website dibuka lewat browser (Chrome, Safari) dan cocok untuk profil perusahaan, katalog, atau toko online. Aplikasi HP dipasang dari Play Store atau App Store dan cocok untuk hal yang sering dipakai pelanggan. Kalau masih bingung, kita bahas dulu mana yang paling pas dan paling hemat.",
+            "Website dibuka lewat browser (Chrome, Safari) dan cocok untuk profil, halaman informasi, katalog, atau toko online. Aplikasi HP dipasang dari Play Store atau App Store dan cocok untuk hal yang sering dipakai pelanggan. Kalau masih bingung, kita bahas dulu mana yang paling pas dan paling hemat.",
         },
         {
           question: "Berapa biaya dan berapa lama pengerjaannya?",
@@ -418,7 +418,7 @@ export const content = {
         {
           question: "Bisa memperbaiki atau mengembangkan sistem yang sudah ada?",
           answer:
-            "Bisa. Kalau website atau sistem Anda lambat, berantakan, atau kurang lengkap, saya bisa memperbaiki atau mengembangkannya tanpa mengganggu jalannya bisnis Anda.",
+            "Bisa. Kalau website atau sistem Anda lambat, berantakan, atau kurang lengkap, saya bisa memperbaiki atau mengembangkannya tanpa mengganggu kegiatan operasional Anda.",
         },
         {
           question: "Bagaimana kalau ada masalah setelah selesai?",
@@ -441,7 +441,7 @@ export const content = {
         subject: "Saya tertarik dengan",
         subjectPlaceholder: "Pilih topik",
         subjectOptions: [
-          "Website perusahaan / bisnis",
+          "Website (usaha, instansi, organisasi, atau pribadi)",
           "Toko online",
           "Sistem untuk operasional (pesanan, stok, laporan)",
           "Aplikasi HP (Android & iPhone)",
@@ -457,7 +457,7 @@ export const content = {
     footer: {
       brand: "Hesdin Mukhsin",
       description:
-        "Hesdin, freelance web developer yang membuatkan website, aplikasi, dan sistem untuk usaha Anda.",
+        "Hesdin, freelance web developer yang membuatkan website, aplikasi, dan sistem sesuai kebutuhan Anda.",
       resumeCta: "CV Saya",
       contactTitle: "Hubungi saya",
       menuTitle: "Menu",
@@ -466,7 +466,7 @@ export const content = {
     },
     blog: {
       title: "Blog",
-      subtitle: "Tips sederhana untuk pemilik bisnis yang ingin go digital.",
+      subtitle: "Tips sederhana untuk siapa saja yang butuh website, aplikasi, atau sistem digital.",
       backLink: "← Kembali ke Blog",
       shareTitle: "Bagikan artikel ini",
       shareButton: "Bagikan",

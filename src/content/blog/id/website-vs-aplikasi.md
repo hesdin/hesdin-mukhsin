@@ -1,17 +1,17 @@
 ---
-title: "Website atau Aplikasi HP: Mana yang Bisnis Anda Butuhkan?"
+title: "Website atau Aplikasi HP: Mana yang Anda Butuhkan?"
 date: 2026-11-18
-excerpt: "Banyak pemilik usaha bingung memilih. Ini cara sederhana untuk menentukan mana yang lebih pas dan lebih hemat."
+excerpt: "Banyak orang bingung memilih. Ini cara sederhana untuk menentukan mana yang lebih pas dan lebih hemat."
 tags: ["Website", "Aplikasi HP", "Bisnis"]
 ---
 
-Pertanyaan yang paling sering saya dengar dari pemilik usaha adalah: "Saya sebaiknya buat website atau aplikasi?" Jawabannya tergantung siapa yang akan memakainya dan seberapa sering.
+Pertanyaan yang paling sering saya dengar dari klien adalah: "Saya sebaiknya buat website atau aplikasi?" Jawabannya tergantung siapa yang akan memakainya dan seberapa sering.
 
 ## Website: dibuka lewat browser
 
 Website dibuka lewat Chrome, Safari, atau browser lain tanpa perlu dipasang. Cocok untuk:
 
-- Profil perusahaan atau usaha Anda
+- Profil usaha, instansi, atau organisasi Anda
 - Katalog produk dan daftar harga
 - Toko online
 - Formulir pemesanan atau janji temu
@@ -28,4 +28,4 @@ Aplikasi cocok kalau pelanggan atau karyawan Anda memakainya hampir setiap hari,
 2. **Pelanggan akan sering kembali memakai layanan Anda?** Pertimbangkan aplikasi.
 3. **Ingin keduanya?** Bisa dibuat bertahap, tidak harus sekaligus.
 
-Kalau masih ragu, ceritakan bisnis Anda. Saya akan sarankan pilihan yang paling pas dan paling hemat, tanpa memaksa Anda membeli yang tidak perlu.
+Kalau masih ragu, ceritakan kebutuhan Anda. Saya akan sarankan pilihan yang paling pas dan paling hemat, tanpa memaksa Anda membeli yang tidak perlu.

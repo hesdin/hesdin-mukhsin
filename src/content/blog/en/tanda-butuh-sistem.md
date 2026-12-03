@@ -1,11 +1,11 @@
 ---
-title: "5 Signs Your Business Needs a Digital System"
+title: "5 Signs Your Work Needs a Digital System"
 date: 2026-09-30
 excerpt: "If you notice any of these, it may be time to replace manual work with a tidier system."
-tags: ["System", "Small Business", "Efficiency"]
+tags: ["System", "Efficiency", "Digitalization"]
 ---
 
-Many businesses grow the manual way: notes in a book, Excel, or chat groups. That is normal at the start. But at some point that way begins to slow you down. Here are five signs.
+Many businesses and offices work the manual way: notes in a book, Excel, or chat groups. That is normal at the start. But at some point that way begins to slow you down. Here are five signs.
 
 ## 1. Your data is spread across many places
 
@@ -23,9 +23,9 @@ If you or your team spend hours recalculating at the end of every month, a syste
 
 Only one person knows how a certain task is done. If they are away, work stops. A system makes the process clear so anyone can do it.
 
-## 5. Customers start complaining about slow service
+## 5. People who use your service start complaining about delays
 
-Slow replies, long queues, or wrong orders are signs your process needs tidying up.
+Customers, citizens, or members who wait long, long queues, or wrong data are signs your process needs tidying up.
 
 ## The first step
 
