@@ -1,190 +1,200 @@
+const socialLinks = [
+  { name: "Dribbble", href: "#", icon: "dribbble" },
+  { name: "GitHub", href: "https://github.com/hesdin/", icon: "github" },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/hesdin-mukhsin/",
+    icon: "linkedin",
+  },
+  { name: "Twitter", href: "https://x.com/edinmukhsin", icon: "twitter" },
+];
+
+const contactDetails = [
+  { label: "Email", value: "hesdinmukhsin@gmail.com" },
+  { label: "Phone", value: "+62 853-9873-7159" },
+  { label: "Address", value: "Makassar . Indonesia" },
+];
+
 export const content = {
   en: {
     navLinks: [
       { label: "Home", href: "/" },
       { label: "Services", href: "/#services" },
-      { label: "Projects", href: "/#projects" },
+      { label: "My Work", href: "/#projects" },
       { label: "Blog", href: "/blog" },
       { label: "About", href: "/#about" },
     ],
     contactButton: "Contact",
     hero: {
-      location: "Makassar, Indonesia",
-      headline: "I'm Hesdin Mukhsin. Freelance Web Developer.",
+      location: "Hesdin Mukhsin · Makassar, Indonesia",
+      headline: "Websites & apps for your business. Built simple, clear, and finished.",
       description:
-        "Technical partner for corporations, business owners, and SMEs in building web apps and digital systems that are secure, reliable, and ready to scale.",
-      ctaPrimary: "Start a Project",
+        "Run a business or company and need a website, an app, or a system to make daily work easier? I help you from the first idea until it is ready to use, and I explain everything in plain language.",
+      ctaPrimary: "Get a Consultation",
       ctaSecondary: "See My Work",
-      techLabel: "Technologies I use",
-      freelanceBadge: "Available for Freelance",
+      techLabel: "What I can build for you",
+      freelanceBadge: "Open for New Projects",
       freelanceDescription:
-        "Open for remote projects — web apps, mobile apps, and system consulting. Let's build something great together.",
-      hireMe: "Hire Me",
+        "Everything is done online, from anywhere: websites, mobile apps, and systems for your daily operations. Tell me what you need and we will find the right solution together.",
+      hireMe: "Contact Me",
     },
     techStack: [
-      { name: "JavaScript" },
-      { name: "Laravel" },
-      { name: "Tailwind CSS" },
-      { name: "Alpine.js" },
-      { name: "Livewire" },
-      { name: "Vue.js" },
-      { name: "Flutter" },
-      { name: "PHP" },
-      { name: "MySQL" },
-      { name: "PostgreSQL" },
-      { name: "Git" },
-      { name: "GitHub" },
-      { name: "WordPress" },
-      { name: "Golang" },
-      { name: "Svelte" },
-      { name: "React" },
-      { name: "Astro" },
+      { name: "Company Website" },
+      { name: "Online Store" },
+      { name: "Mobile App" },
+      { name: "Ordering System" },
+      { name: "Stock Management" },
+      { name: "Automatic Reports" },
+      { name: "Admin Pages" },
+      { name: "Online Payment" },
+      { name: "WhatsApp Integration" },
+      { name: "Consultation" },
     ],
     services: {
-      title: "Services Offered",
+      title: "How I Can Help You",
       description:
-        "Custom technology solutions for corporations, businesses, and SMEs. From startup scale to enterprise.",
-      cta: "Learn More",
+        "Not sure what you need? That is fine. Here are the four main ways I help companies, businesses, and small shops go digital.",
+      cta: "Ask Me",
       items: [
         {
-          title: "Custom System Development",
+          title: "Websites & Systems Made for You",
           description:
-            "Transform business processes into digital operations with precise solutions. Built from scratch and fully tailored to your workflows.",
+            "Still using Excel, paper notes, or chat groups to run your business? I build a website or system that fits the way you work, for example for orders, stock, reports, or customer data.",
           icon: "frontend",
         },
         {
-          title: "Backend Development",
+          title: "Fast & Safe Behind the Scenes",
           description:
-            "Building a strong, fast digital foundation with APIs, integrations, and database optimization so systems stay stable and ready to grow.",
+            "Keeps your app from getting slow or crashing when many people use it, protects your data, and connects it with other tools such as online payment or WhatsApp.",
           icon: "backend",
         },
         {
-          title: "Mobile App Development",
+          title: "Phone Apps (Android & iPhone)",
           description:
-            "One codebase for iOS and Android with Flutter. Smooth UX, stable performance, and easy to extend.",
+            "One app that works on both Android and iPhone, so it costs less. Easy to use, smooth, and simple to extend later.",
           icon: "design",
         },
         {
-          title: "Technology Consulting",
+          title: "Consultation: Not Sure Where to Start?",
           description:
-            "System audits, architecture planning, and tech-stack advice so technical decisions stay on track.",
+            "Let us talk first. I review the website or system you have now and recommend the most suitable next step, without confusing technical terms.",
           icon: "performance",
         },
       ],
     },
     projects: {
-      title: "Selected Portfolio Projects",
+      title: "Some of My Work",
       featuredCta: "View demo →",
       items: [
         {
           title: "WZCRM Memberships",
           description:
-            "Nationwide Restaurant CRM & Ordering. WZCRM is an integrated loyalty platform connecting dozens of restaurant branches into one ordering ecosystem with a strong membership program.",
+            "A system for a restaurant chain. Customers can order and collect member points, and dozens of branches run on one single system.",
           image: "/images/projects/wizzmie.webp",
           link: "https://wizzmiecms.devta.id/login",
-          tags: ["CRM", "Loyalty", "Ordering"],
+          tags: ["Restaurant", "Membership", "Ordering"],
         },
         {
           title: "Invest Project",
           description:
-            "Invest Project is a sharia-compliant business project investment platform that connects investors with project issuers through listings, proposals, and transparent contract and profit-sharing schemes.",
+            "A platform that connects people who have funds with owners of business projects, using sharia principles and a transparent profit-sharing scheme.",
           image: "/images/projects/investproject.webp",
           link: "https://investproject.hesdin.cloud/",
-          tags: ["Fintech", "Syariah", "Investment"],
+          tags: ["Investment", "Sharia", "Finance"],
         },
         {
           title: "Frame Update",
           description:
-            "Digital news platform serving breaking news, trending topics, and polls in one ecosystem, complete with search, bookmarks, and member notifications.",
+            "An online news website with the latest news, popular topics, and polls. Readers can search, save articles, and receive notifications.",
           image: "/images/projects/frameupdate.webp",
           link: "https://frameupdate.cloud/",
-          tags: ["News", "Media", "Engagement"],
+          tags: ["News", "Media", "Readers"],
         },
         {
           title: "Marketplace UMKM",
           description:
-            "Marketplace is a B2B marketplace connecting MSMEs/stores with buyers for goods and services procurement, complete with product catalogs, promos, chat, and integrated payments.",
+            "An online market that connects small businesses and shops with business buyers. It has a product catalog, promos, direct chat, and online payment.",
           image: "/images/projects/marketplace.webp",
           link: "https://marketplace.hesdin.cloud/",
-          tags: ["Marketplace", "B2B", "E-commerce"],
+          tags: ["Online Store", "Buy & Sell", "Small Business"],
         },
       ],
     },
     gallery: {
-      title: "Design Explorations for Clients",
+      title: "Design Examples",
       counter: "1/4",
       cta: "Learn more →",
       items: [
         {
           title: "Checkout",
           description:
-            "Checkout flow for Astro Mart with a clean, premium e-commerce experience.",
+            "A clean payment page for an online store, so buyers feel confident finishing their order.",
           image: "/images/gallery/flower-shop.webp",
         },
         {
           title: "Admin Panel",
           description:
-            "MSCSC Admin Panel to streamline updates with simple, clear controls.",
+            "A page for managing content and events quickly, no technical skills needed.",
           image: "/images/gallery/cms-wizzmie.webp",
         },
         {
           title: "Umrah Haji",
           description:
-            "Umrah Haji service landing page with clear package information, schedules, and a structured booking flow.",
+            "A promotion page for Umrah & Hajj services with clear packages, schedules, and how to book.",
           image: "/images/gallery/hajj-umrah.webp",
         },
         {
           title: "Mobile UI",
           description:
-            "Mobile-first UI exploration for rapid scanning and clarity.",
+            "An example of a phone app that is easy to understand and quick to use.",
           image: "/images/gallery/mobile-ui.webp",
         },
       ],
     },
     about: {
-      title: "My Experience",
-      subtitle: "My journey started in 2022.",
+      title: "About Me",
+      subtitle: "A freelancer who helps businesses go digital.",
       paragraphs: [
-        "Since 2022, experience handling enterprise systems has shaped the quality standards and engineering professionalism upheld to this day.",
-        "Working remotely and collaboratively with client teams to ensure solutions are secure, easy to maintain, and ready to scale.",
+        "I help companies, business owners, and small shops turn manual work into a digital system that is tidy, safe, and easy to use.",
+        "I work remotely and always keep you updated in plain language, so you know what is being done and never have to worry.",
       ],
-      ctaPrimary: "Download Resume",
+      ctaPrimary: "Download My CV",
       resumeUrl: "/resume.pdf",
       ctaSecondary: "Contact Me",
     },
     faq: {
-      title: "Frequently Asked Questions",
-      subtitle: "Quick answers to common questions about working together.",
+      title: "Common Questions",
+      subtitle: "Short, simple answers before we start working together.",
       items: [
         {
-          question: "Who are you, and what do you do?",
+          question: "I don't understand technology. Can we still work together?",
           answer:
-            "I'm Hesdin, a freelance web app developer helping businesses build secure, scalable digital systems.",
+            "Of course. Just tell me about your problem or what your business needs, in everyday words. I take care of the technical side and explain it in a way that is easy to follow.",
         },
         {
-          question: "What services do you provide?",
+          question: "What is the difference between a website and an app?",
           answer:
-            "Custom system development, backend, mobile apps with Flutter, and technology consulting.",
+            "A website opens in a browser (Chrome, Safari) and suits a company profile, a catalog, or an online store. A phone app is installed from the Play Store or App Store and suits things your customers use often. If you are unsure, we first decide which one fits best and costs less.",
         },
         {
-          question: "What technologies do you work with?",
+          question: "How much does it cost and how long does it take?",
           answer:
-            "Laravel, TALL Stack (Tailwind, Alpine, Livewire), Vue.js, Flutter, PostgreSQL/MySQL, and modern tooling.",
+            "It depends on the features you need. See the packages above for starting prices and typical timelines. Tell me what you need and I will give you a clear estimate.",
         },
         {
-          question: "How do you approach a new project?",
+          question: "How does the process work from start to finish?",
           answer:
-            "I start with discovery and goal alignment, then system design and staged delivery with clear updates.",
+            "First you tell me what you need. Then I send a proposal, a schedule, and a sample design. I build it step by step and you can see progress along the way. Once you approve, it goes live and I help you until you are comfortable using it.",
         },
         {
-          question: "Can you integrate or modernize an existing system?",
+          question: "Can you fix or extend a system I already have?",
           answer:
-            "Yes. I can integrate legacy systems, improve performance, and modernize the architecture without disrupting operations.",
+            "Yes. If your website or system is slow, messy, or missing features, I can improve or extend it without disturbing your business operations.",
         },
         {
-          question: "How can I collaborate with you?",
+          question: "What if something goes wrong after it is finished?",
           answer:
-            "Share your needs via the contact form and I'll reply with scope, timeline, and next steps.",
+            "Several packages already include a maintenance period, which means I fix problems that appear. After that you can add monthly maintenance if you want ongoing support.",
         },
       ],
     },
@@ -192,47 +202,34 @@ export const content = {
       label: "Contact me",
       whatsappCta: "Chat on WhatsApp",
       whatsappText: "Hello Hesdin, I would like to discuss a project.",
-      title: "Get in touch",
+      title: "Let's talk about your idea",
       description:
-        "Tell me about your needs, and I'll respond with scope, timeline, and next steps.",
+        "Tell me what you need, even if it is still a rough idea. I will reply with suggestions, an estimated time, and the next steps.",
       form: {
         fullName: "Full name",
         email: "Email address",
-        phone: "Phone Number",
+        phone: "WhatsApp number",
         subject: "I'm interested in",
         subjectPlaceholder: "Choose a topic",
         subjectOptions: [
-          "Company / business website",
-          "Custom system (admin, dashboard, etc.)",
-          "Backend & API",
-          "Mobile app (iOS & Android)",
-          "Technology consulting",
-          "Something else",
+          "A company / business website",
+          "An online store",
+          "A system for daily operations (orders, stock, reports)",
+          "A phone app (Android & iPhone)",
+          "Fixing or extending my current system",
+          "Not sure yet, I need advice",
         ],
-        message: "Write your message here",
+        message: "Tell me what you need",
         cta: "Send Message",
       },
     },
-    socialLinks: [
-      { name: "Dribbble", href: "#", icon: "dribbble" },
-      { name: "GitHub", href: "https://github.com/hesdin/", icon: "github" },
-      {
-        name: "LinkedIn",
-        href: "https://www.linkedin.com/in/hesdin-mukhsin/",
-        icon: "linkedin",
-      },
-      { name: "Twitter", href: "https://x.com/edinmukhsin", icon: "twitter" },
-    ],
-    contactDetails: [
-      { label: "Email", value: "hesdinmukhsin@gmail.com" },
-      { label: "Phone", value: "+62 853-9873-7159" },
-      { label: "Address", value: "Makassar . Indonesia" },
-    ],
+    socialLinks,
+    contactDetails,
     footer: {
       brand: "Hesdin Mukhsin",
       description:
-        "Freelance web app developer helping businesses build secure, scalable digital systems.",
-      resumeCta: "My Resume",
+        "Freelancer who builds websites, apps, and systems for companies and businesses, explained in plain language.",
+      resumeCta: "My CV",
       contactTitle: "Contact me",
       menuTitle: "Menu",
       copyright:
@@ -240,7 +237,7 @@ export const content = {
     },
     blog: {
       title: "Blog",
-      subtitle: "Thoughts on web development, tools, and tech.",
+      subtitle: "Simple tips for business owners who want to go digital.",
       backLink: "← Back to Blog",
       shareTitle: "Share this article",
       shareButton: "Share",
@@ -252,188 +249,181 @@ export const content = {
     navLinks: [
       { label: "Beranda", href: "/" },
       { label: "Layanan", href: "/#services" },
-      { label: "Project", href: "/#projects" },
+      { label: "Hasil Kerja", href: "/#projects" },
       { label: "Blog", href: "/blog" },
       { label: "Tentang", href: "/#about" },
     ],
     contactButton: "Hubungi",
     hero: {
-      location: "Makassar, Indonesia",
-      headline: "Saya Hesdin Mukhsin. Freelance Web Developer.",
+      location: "Hesdin Mukhsin · Makassar, Indonesia",
+      headline: "Website & aplikasi untuk bisnis Anda. Dibuat mudah, jelas, dan tuntas.",
       description:
-        "Partner teknis untuk korporasi, pemilik bisnis, dan UMKM dalam membangun web app serta sistem digital yang aman, andal, dan siap skala besar.",
-      ctaPrimary: "Mulai Project",
-      ctaSecondary: "Lihat Karya",
-      techLabel: "Teknologi yang saya gunakan",
-      freelanceBadge: "Freelance Kerja Remote",
+        "Punya usaha atau perusahaan dan butuh website, aplikasi, atau sistem untuk mempermudah pekerjaan? Saya bantu dari ide pertama sampai siap dipakai, dengan penjelasan yang mudah dimengerti.",
+      ctaPrimary: "Konsultasi Sekarang",
+      ctaSecondary: "Lihat Hasil Kerja",
+      techLabel: "Yang bisa saya buatkan",
+      freelanceBadge: "Menerima Project Baru",
       freelanceDescription:
-        "Terbuka untuk project remote — web app, mobile app, dan konsultasi sistem. Mari bangun sesuatu yang hebat bersama.",
+        "Semua dikerjakan online dari mana saja: website, aplikasi HP, sampai sistem untuk operasional bisnis. Ceritakan kebutuhan Anda, kita cari solusinya bersama.",
       hireMe: "Hubungi Saya",
     },
     techStack: [
-      { name: "JavaScript" },
-      { name: "Laravel" },
-      { name: "Tailwind CSS" },
-      { name: "Alpine.js" },
-      { name: "Livewire" },
-      { name: "Vue.js" },
-      { name: "Flutter" },
-      { name: "PHP" },
-      { name: "MySQL" },
-      { name: "PostgreSQL" },
-      { name: "Git" },
-      { name: "GitHub" },
-      { name: "WordPress" },
-      { name: "Golang" },
-      { name: "Svelte" },
-      { name: "React" },
-      { name: "Astro" },
+      { name: "Website Perusahaan" },
+      { name: "Toko Online" },
+      { name: "Aplikasi HP" },
+      { name: "Sistem Pemesanan" },
+      { name: "Manajemen Stok" },
+      { name: "Laporan Otomatis" },
+      { name: "Halaman Admin" },
+      { name: "Pembayaran Online" },
+      { name: "Integrasi WhatsApp" },
+      { name: "Konsultasi" },
     ],
     services: {
-      title: "Layanan yang Ditawarkan",
+      title: "Apa yang Bisa Saya Bantu",
       description:
-        "Solusi teknologi kustom untuk korporasi, bisnis, dan UMKM. Dari skala startup hingga enterprise.",
-      cta: "Pelajari",
+        "Belum tahu butuh apa? Tidak masalah. Ini empat cara utama saya membantu perusahaan, bisnis, dan UMKM go digital.",
+      cta: "Tanya Saya",
       items: [
         {
-          title: "Pengembangan Sistem Kustom",
+          title: "Website & Sistem Sesuai Kebutuhan",
           description:
-            "Transformasi proses bisnis ke ranah digital melalui solusi yang presisi. Sistem dibangun dari nol dan disesuaikan sepenuhnya dengan alur kerja bisnis.",
+            "Masih pakai Excel, catatan kertas, atau grup chat untuk mengurus bisnis? Saya buatkan website atau sistem yang cocok dengan cara kerja Anda, misalnya untuk pesanan, stok, laporan, atau data pelanggan.",
           icon: "frontend",
         },
         {
-          title: "Backend Development",
+          title: "Cepat & Aman di Balik Layar",
           description:
-            "Membangun fondasi digital yang kokoh dan cepat, dengan API, integrasi, serta optimasi database agar sistem tetap stabil dan siap berkembang.",
+            "Agar aplikasi Anda tidak lemot atau error saat banyak yang memakai, datanya terlindungi, dan bisa terhubung dengan alat lain seperti pembayaran online atau WhatsApp.",
           icon: "backend",
         },
         {
-          title: "Mobile App Development",
+          title: "Aplikasi HP (Android & iPhone)",
           description:
-            "Satu codebase untuk iOS dan Android dengan Flutter. UX mulus, performa stabil, dan mudah dikembangkan.",
+            "Satu aplikasi yang bisa dipakai di Android dan iPhone sekaligus, jadi biayanya lebih hemat. Mudah dipakai, lancar, dan gampang dikembangkan nanti.",
           icon: "design",
         },
         {
-          title: "Konsultasi Teknologi",
+          title: "Konsultasi: Bingung Mulai dari Mana?",
           description:
-            "Audit sistem, perencanaan arsitektur, dan advis tech stack agar keputusan teknis tetap tepat.",
+            "Kita ngobrol dulu. Saya cek website atau sistem Anda yang sekarang, lalu sarankan langkah berikutnya yang paling tepat, tanpa istilah teknis yang membingungkan.",
           icon: "performance",
         },
       ],
     },
     projects: {
-      title: "Beberapa Portofolio Project",
+      title: "Beberapa Hasil Kerja Saya",
       featuredCta: "Lihat demo →",
       items: [
         {
           title: "WZCRM Memberships",
           description:
-            "Nationwide Restaurant CRM & Ordering. WZCRM adalah platform loyalitas terintegrasi yang menghubungkan puluhan cabang restoran dalam satu ekosistem pemesanan dan program membership yang kuat.",
+            "Sistem untuk jaringan restoran. Pelanggan bisa memesan dan mengumpulkan poin member, dan puluhan cabang berjalan dalam satu sistem.",
           image: "/images/projects/wizzmie.webp",
           link: "https://wizzmiecms.devta.id/login",
-          tags: ["CRM", "Loyalty", "Ordering"],
+          tags: ["Restoran", "Member", "Pemesanan"],
         },
         {
           title: "Invest Project",
           description:
-            "Invest Project adalah platform investasi project bisnis syariah yang mempertemukan pemodal dengan penerbit project melalui listing project, proposal, serta skema akad dan bagi hasil yang transparan.",
+            "Platform yang mempertemukan pemilik dana dengan pemilik project usaha, dengan prinsip syariah dan pembagian keuntungan yang transparan.",
           image: "/images/projects/investproject.webp",
           link: "https://investproject.hesdin.cloud/",
-          tags: ["Fintech", "Syariah", "Investment"],
+          tags: ["Investasi", "Syariah", "Keuangan"],
         },
         {
           title: "Frame Update",
           description:
-            "Platform berita digital yang menyajikan breaking news, trending, dan polling dalam satu ekosistem, dilengkapi fitur pencarian, bookmark, serta notifikasi untuk member.",
+            "Situs berita online dengan berita terbaru, topik populer, dan polling. Pembaca bisa mencari, menyimpan artikel, dan menerima notifikasi.",
           image: "/images/projects/frameupdate.webp",
           link: "https://frameupdate.cloud/",
-          tags: ["News", "Media", "Engagement"],
+          tags: ["Berita", "Media", "Pembaca"],
         },
         {
           title: "Marketplace UMKM",
           description:
-            "Marketplace adalah platform marketplace B2B yang menghubungkan UMKM/toko dengan pembeli untuk pengadaan barang dan jasa, lengkap dengan katalog produk, promo, chat, dan pembayaran terintegrasi.",
+            "Pasar online yang menghubungkan UMKM dan toko dengan pembeli bisnis. Ada katalog produk, promo, chat langsung, dan pembayaran online.",
           image: "/images/projects/marketplace.webp",
           link: "https://marketplace.hesdin.cloud/",
-          tags: ["Marketplace", "B2B", "E-commerce"],
+          tags: ["Toko Online", "Jual Beli", "UMKM"],
         },
       ],
     },
     gallery: {
-      title: "Eksplorasi Desain untuk Klien",
+      title: "Contoh Desain",
       counter: "1/4",
       cta: "",
       items: [
         {
           title: "Checkout",
           description:
-            "Checkout page untuk Astro Mart dengan pengalaman e-commerce yang rapi dan premium.",
+            "Halaman pembayaran toko online yang rapi, supaya pembeli yakin menyelesaikan pesanannya.",
           image: "/images/gallery/flower-shop.webp",
         },
         {
           title: "Admin Panel",
           description:
-            "Admin Panel WIZZMIE untuk mempercepat update event dan konten.",
+            "Halaman untuk mengelola konten dan acara dengan cepat, tanpa perlu keahlian teknis.",
           image: "/images/gallery/cms-wizzmie.webp",
         },
         {
           title: "Umrah Haji",
           description:
-            "Landing page layanan Umrah Haji dengan informasi paket, jadwal, dan alur pemesanan yang terstruktur.",
+            "Halaman promosi layanan Umrah & Haji dengan paket, jadwal, dan cara pemesanan yang jelas.",
           image: "/images/gallery/hajj-umrah.webp",
         },
         {
           title: "Mobile UI",
           description:
-            "Eksplorasi UI mobile dengan layout, hirarki, dan interaksi intuitif untuk pencarian cepat.",
+            "Contoh tampilan aplikasi HP yang mudah dipahami dan cepat dipakai.",
           image: "/images/gallery/mobile-ui.webp",
         },
       ],
     },
     about: {
-      title: "Pengalaman yang Saya Miliki",
-      subtitle: "Perjalanan saya dimulai sejak 2020.",
+      title: "Tentang Saya",
+      subtitle: "Freelancer yang membantu bisnis go digital.",
       paragraphs: [
-        "Sejak 2020, pengalaman menangani sistem enterprise membentuk standar kualitas dan profesionalisme engineering yang dijaga hingga saat ini.",
-        "Bekerja secara remote dan kolaboratif bersama tim klien untuk memastikan solusi yang dibangun aman, mudah dirawat, dan siap dikembangkan.",
+        "Saya membantu perusahaan, pemilik bisnis, dan UMKM mengubah pekerjaan manual menjadi sistem digital yang rapi, aman, dan mudah dipakai.",
+        "Saya bekerja jarak jauh (remote) dan selalu memberi kabar perkembangan dengan bahasa yang mudah dipahami, jadi Anda tahu apa yang sedang dikerjakan dan tidak perlu khawatir.",
       ],
-      ctaPrimary: "Unduh Resume",
+      ctaPrimary: "Unduh CV Saya",
       resumeUrl: "/resume.pdf",
       ctaSecondary: "Hubungi Saya",
     },
     faq: {
-      title: "Pertanyaan yang Sering Ditanyakan",
-      subtitle: "Jawaban singkat seputar cara kerja dan layanan.",
+      title: "Pertanyaan Umum",
+      subtitle: "Jawaban singkat dan sederhana sebelum kita mulai bekerja sama.",
       items: [
         {
-          question: "Siapa kamu dan apa yang kamu kerjakan?",
+          question: "Saya tidak paham teknologi, apa tetap bisa bekerja sama?",
           answer:
-            "Saya Hesdin, freelance web app developer yang membantu bisnis membangun sistem digital yang aman dan scalable.",
+            "Tentu bisa. Anda cukup ceritakan masalah atau kebutuhan bisnis Anda dengan bahasa sehari-hari. Urusan teknis saya yang atur, dan saya jelaskan dengan cara yang mudah diikuti.",
         },
         {
-          question: "Layanan apa yang kamu berikan?",
+          question: "Apa bedanya website dan aplikasi?",
           answer:
-            "Pengembangan sistem kustom, backend, mobile app dengan Flutter, dan konsultasi teknologi.",
+            "Website dibuka lewat browser (Chrome, Safari) dan cocok untuk profil perusahaan, katalog, atau toko online. Aplikasi HP dipasang dari Play Store atau App Store dan cocok untuk hal yang sering dipakai pelanggan. Kalau masih bingung, kita bahas dulu mana yang paling pas dan paling hemat.",
         },
         {
-          question: "Teknologi apa yang kamu gunakan?",
+          question: "Berapa biaya dan berapa lama pengerjaannya?",
           answer:
-            "Laravel, TALL Stack (Tailwind, Alpine, Livewire), Vue.js, Flutter, PostgreSQL/MySQL, dan tools modern.",
+            "Tergantung fitur yang dibutuhkan. Lihat paket di atas untuk harga mulai dari dan perkiraan waktunya. Ceritakan kebutuhan Anda, nanti saya berikan perkiraan yang jelas.",
         },
         {
-          question: "Bagaimana proses kamu memulai project?",
+          question: "Bagaimana prosesnya dari awal sampai jadi?",
           answer:
-            "Mulai dari discovery dan penyamaan tujuan, lalu desain sistem dan delivery bertahap dengan update yang jelas.",
+            "Pertama Anda ceritakan kebutuhan. Lalu saya kirim penawaran, jadwal, dan contoh rancangan. Saya kerjakan bertahap dan Anda bisa melihat perkembangannya. Setelah Anda setuju, hasilnya diluncurkan dan saya bantu sampai Anda lancar memakainya.",
         },
         {
-          question: "Bisa integrasi atau modernisasi sistem yang sudah ada?",
+          question: "Bisa memperbaiki atau mengembangkan sistem yang sudah ada?",
           answer:
-            "Bisa. Saya dapat mengintegrasikan sistem lama, meningkatkan performa, dan merapikan arsitektur tanpa mengganggu operasional.",
+            "Bisa. Kalau website atau sistem Anda lambat, berantakan, atau kurang lengkap, saya bisa memperbaiki atau mengembangkannya tanpa mengganggu jalannya bisnis Anda.",
         },
         {
-          question: "Bagaimana cara kerja sama dengan kamu?",
+          question: "Bagaimana kalau ada masalah setelah selesai?",
           answer:
-            "Kirim detail project lewat form kontak, lalu saya balas dengan scope, timeline, dan langkah berikutnya.",
+            "Beberapa paket sudah termasuk masa pemeliharaan (maintenance), artinya saya perbaiki jika ada masalah. Setelah itu Anda bisa menambah maintenance bulanan kalau ingin didampingi terus.",
         },
       ],
     },
@@ -441,47 +431,34 @@ export const content = {
       label: "Hubungi saya",
       whatsappCta: "Chat via WhatsApp",
       whatsappText: "Halo Hesdin, saya ingin berdiskusi tentang project.",
-      title: "Mari terhubung",
+      title: "Mari bahas ide Anda",
       description:
-        "Ceritakan kebutuhan Anda, saya akan balas dengan scope, timeline, dan langkah berikutnya.",
+        "Ceritakan kebutuhan Anda, walaupun masih berupa ide kasar. Saya akan balas dengan saran, perkiraan waktu, dan langkah selanjutnya.",
       form: {
         fullName: "Nama lengkap",
         email: "Alamat email",
-        phone: "Nomor telepon",
+        phone: "Nomor WhatsApp",
         subject: "Saya tertarik dengan",
         subjectPlaceholder: "Pilih topik",
         subjectOptions: [
           "Website perusahaan / bisnis",
-          "Sistem kustom (admin, dashboard, dll.)",
-          "Backend & API",
-          "Aplikasi mobile (iOS & Android)",
-          "Konsultasi teknologi",
-          "Lainnya",
+          "Toko online",
+          "Sistem untuk operasional (pesanan, stok, laporan)",
+          "Aplikasi HP (Android & iPhone)",
+          "Memperbaiki atau mengembangkan sistem yang sudah ada",
+          "Belum tahu, butuh saran",
         ],
-        message: "Tulis pesan Anda di sini",
+        message: "Ceritakan kebutuhan Anda",
         cta: "Kirim Pesan",
       },
     },
-    socialLinks: [
-      { name: "Dribbble", href: "#", icon: "dribbble" },
-      { name: "GitHub", href: "https://github.com/hesdin/", icon: "github" },
-      {
-        name: "LinkedIn",
-        href: "https://www.linkedin.com/in/hesdin-mukhsin/",
-        icon: "linkedin",
-      },
-      { name: "Twitter", href: "https://x.com/edinmukhsin", icon: "twitter" },
-    ],
-    contactDetails: [
-      { label: "Email", value: "hesdinmukhsin@gmail.com" },
-      { label: "Phone", value: "+62 853-9873-7159" },
-      { label: "Address", value: "Makassar . Indonesia" },
-    ],
+    socialLinks,
+    contactDetails,
     footer: {
       brand: "Hesdin Mukhsin",
       description:
-        "Freelance web app developer yang membantu bisnis membangun sistem digital yang aman dan siap skala.",
-      resumeCta: "Resume Saya",
+        "Freelancer yang membuatkan website, aplikasi, dan sistem untuk perusahaan dan bisnis, dengan penjelasan yang mudah dimengerti.",
+      resumeCta: "CV Saya",
       contactTitle: "Hubungi saya",
       menuTitle: "Menu",
       copyright:
@@ -489,7 +466,7 @@ export const content = {
     },
     blog: {
       title: "Blog",
-      subtitle: "Tulisan tentang web development, tools, dan teknologi.",
+      subtitle: "Tips sederhana untuk pemilik bisnis yang ingin go digital.",
       backLink: "← Kembali ke Blog",
       shareTitle: "Bagikan artikel ini",
       shareButton: "Bagikan",
