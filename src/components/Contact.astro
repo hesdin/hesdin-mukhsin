@@ -5,90 +5,66 @@ import SocialIcon from './ui/SocialIcon.astro';
 const t = content.id;
 ---
 
-<section id="contact" class="py-20">
+<section id="contact" class="py-28">
   <div class="mx-auto max-w-6xl px-6">
-    <div class="grid gap-12 lg:grid-cols-[1fr_1.15fr]">
-      <div class="space-y-6">
-        <p class="text-xs font-medium tracking-[0.08em] text-[color:var(--text-subtle)]" data-contact-label>
-          {t.contact.label}
-        </p>
-        <h2 class="text-4xl font-semibold tracking-tight text-[color:var(--text)] sm:text-5xl" data-contact-title>
-          {t.contact.title}
-        </h2>
-        <p class="text-base leading-7 text-[color:var(--text-muted)]" data-contact-description>
-          {t.contact.description}
-        </p>
-        <div class="flex items-center gap-4 pt-2">
-          {t.socialLinks.map((social) => (
-            <a
-              href={social.href}
-              target="_blank"
-              rel="noreferrer"
-              class="inline-flex items-center justify-center text-[color:var(--text-muted)] transition hover:text-[color:var(--text)]"
-              aria-label={social.name}
-            >
-              <SocialIcon icon={social.icon} class="h-6 w-6" />
-            </a>
-          ))}
+    <div class="theme-ink brut reveal overflow-hidden !rounded-[2rem] !shadow-[10px_10px_0_var(--accent)] p-8 sm:p-14">
+      <div class="grid gap-14 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <p class="label-mono text-[color:var(--accent)]" data-i18n="contact.label">{t.contact.label}</p>
+          <h2 class="mt-4 text-[clamp(2.6rem,6vw,5rem)] font-extrabold leading-[0.95] tracking-tighter" data-i18n="contact.title">
+            {t.contact.title}
+          </h2>
+          <p class="mt-6 max-w-md text-base leading-7 text-[color:var(--text-muted)]" data-i18n="contact.description">
+            {t.contact.description}
+          </p>
+
+          <a href="mailto:hesdinmukhsin@gmail.com" class="mt-8 inline-block break-all font-display text-xl font-bold underline decoration-[color:var(--accent)] decoration-4 underline-offset-8 transition hover:text-[color:var(--accent)] sm:text-2xl">
+            hesdinmukhsin@gmail.com
+          </a>
+
+          <div class="mt-10 flex items-center gap-3">
+            {t.socialLinks.map((s) => (
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={s.name}
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[color:var(--line)] transition hover:bg-[color:var(--accent)] hover:text-[#15120f]"
+              >
+                <SocialIcon icon={s.icon} class="h-5 w-5" />
+              </a>
+            ))}
+          </div>
         </div>
+
+        <form id="contact-form" class="space-y-5">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block">
+              <span class="label-mono mb-2 block text-[color:var(--text-subtle)]" data-i18n="contact.form.fullName">{t.contact.form.fullName}</span>
+              <input type="text" name="name" required class="field !bg-[#211d18]" />
+            </label>
+            <label class="block">
+              <span class="label-mono mb-2 block text-[color:var(--text-subtle)]" data-i18n="contact.form.email">{t.contact.form.email}</span>
+              <input type="email" name="email" required class="field !bg-[#211d18]" />
+            </label>
+            <label class="block">
+              <span class="label-mono mb-2 block text-[color:var(--text-subtle)]" data-i18n="contact.form.phone">{t.contact.form.phone}</span>
+              <input type="tel" name="phone" class="field !bg-[#211d18]" />
+            </label>
+            <label class="block">
+              <span class="label-mono mb-2 block text-[color:var(--text-subtle)]" data-i18n="contact.form.subject">{t.contact.form.subject}</span>
+              <input type="text" name="subject" class="field !bg-[#211d18]" />
+            </label>
+          </div>
+          <label class="block">
+            <span class="label-mono mb-2 block text-[color:var(--text-subtle)]" data-i18n="contact.form.message">{t.contact.form.message}</span>
+            <textarea name="message" rows="5" required class="field !bg-[#211d18]"></textarea>
+          </label>
+          <button type="submit" class="btn btn-accent w-full !py-4 text-base">
+            <span data-i18n="contact.form.cta">{t.contact.form.cta}</span> <span aria-hidden="true">↗</span>
+          </button>
+        </form>
       </div>
-      <form class="space-y-8" id="contact-form">
-        <div class="grid gap-8 md:grid-cols-2">
-          <label class="space-y-2 text-sm font-medium text-[color:var(--text-muted)]">
-            <span data-form-fullname>{t.contact.form.fullName}</span>
-            <input
-              type="text"
-              name="name"
-              placeholder=""
-              required
-              class="w-full border-b border-[color:var(--border)] bg-transparent pb-2 text-sm text-[color:var(--text)] focus:border-[color:var(--border-strong)] focus:outline-none"
-            />
-          </label>
-          <label class="space-y-2 text-sm font-medium text-[color:var(--text-muted)]">
-            <span data-form-email>{t.contact.form.email}</span>
-            <input
-              type="email"
-              name="email"
-              placeholder=""
-              required
-              class="w-full border-b border-[color:var(--border)] bg-transparent pb-2 text-sm text-[color:var(--text)] focus:border-[color:var(--border-strong)] focus:outline-none"
-            />
-          </label>
-          <label class="space-y-2 text-sm font-medium text-[color:var(--text-muted)]">
-            <span data-form-phone>{t.contact.form.phone}</span>
-            <input
-              type="tel"
-              name="phone"
-              placeholder=""
-              class="w-full border-b border-[color:var(--border)] bg-transparent pb-2 text-sm text-[color:var(--text)] focus:border-[color:var(--border-strong)] focus:outline-none"
-            />
-          </label>
-          <label class="space-y-2 text-sm font-medium text-[color:var(--text-muted)]">
-            <span data-form-subject>{t.contact.form.subject}</span>
-            <input
-              type="text"
-              name="subject"
-              placeholder=""
-              class="w-full border-b border-[color:var(--border)] bg-transparent pb-2 text-sm text-[color:var(--text)] focus:border-[color:var(--border-strong)] focus:outline-none"
-            />
-          </label>
-        </div>
-        <label class="block space-y-2 text-sm font-medium text-[color:var(--text-muted)]">
-          <span data-form-message>{t.contact.form.message}</span>
-          <textarea
-            name="message"
-            rows={4}
-            required
-            class="w-full border-b border-[color:var(--border)] bg-transparent pb-2 text-sm text-[color:var(--text)] focus:border-[color:var(--border-strong)] focus:outline-none"
-          ></textarea>
-        </label>
-        <button
-          type="submit"
-          class="inline-flex items-center justify-center rounded-md bg-[color:var(--button-primary-bg)] px-6 py-3 text-sm font-semibold text-[color:var(--button-primary-text)] transition hover:bg-[color:var(--button-primary-hover)]"
-        >
-          <span data-form-cta>{t.contact.form.cta}</span>
-        </button>
-      </form>
     </div>
   </div>
 </section>
@@ -96,37 +72,23 @@ const t = content.id;
 <script>
   import { content } from '../data/content.js';
 
-  const form = document.getElementById('contact-form') as HTMLFormElement;
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const f = content[window.currentLanguage as 'en' | 'id'].contact.form;
+    const val = (k: string) => String(data.get(k) ?? '').trim();
 
-      const formData = new FormData(form);
-      const t = content[window.currentLanguage || 'en'];
-      const lang = window.currentLanguage || 'en';
+    const text = [
+      `${f.fullName}: ${val('name')}`,
+      `${f.email}: ${val('email')}`,
+      val('phone') && `${f.phone}: ${val('phone')}`,
+      val('subject') && `${f.subject}: ${val('subject')}`,
+      `${f.message}: ${val('message')}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
 
-      const payload = {
-        name: String(formData.get('name') ?? '').trim(),
-        email: String(formData.get('email') ?? '').trim(),
-        phone: String(formData.get('phone') ?? '').trim(),
-        subject: String(formData.get('subject') ?? '').trim(),
-        message: String(formData.get('message') ?? '').trim(),
-      };
-
-      const lineBreak = '\n';
-      const text = [
-        `${t.contact.form.fullName}: ${payload.name}`,
-        `${t.contact.form.email}: ${payload.email}`,
-        payload.phone ? `${t.contact.form.phone}: ${payload.phone}` : '',
-        payload.subject ? `${t.contact.form.subject}: ${payload.subject}` : '',
-        `${t.contact.form.message}: ${payload.message}`,
-      ]
-        .filter(Boolean)
-        .join(lineBreak);
-
-      const phoneNumber = '6285398737159';
-      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    });
-  }
+    window.open(`https://wa.me/6285398737159?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+  });
 </script>

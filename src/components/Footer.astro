@@ -5,63 +5,53 @@ import SocialIcon from './ui/SocialIcon.astro';
 const t = content.id;
 ---
 
-<footer class="border-t border-[color:var(--border)] bg-[color:var(--surface-nav)]">
-  <div class="mx-auto grid max-w-6xl divide-y divide-[color:var(--border)] px-6">
-    <div class="grid gap-10 py-12 md:grid-cols-[1.3fr_1fr_1fr] md:divide-x md:divide-[color:var(--border)]">
-      <div class="space-y-5 pr-0 md:pr-10">
-        <h3 class="text-2xl font-semibold text-[color:var(--text)]" data-footer-brand>
-          {t.footer.brand}
-        </h3>
-        <p class="text-sm leading-6 text-[color:var(--text-muted)]" data-footer-description>
+<footer class="theme-ink relative overflow-hidden border-t-2 border-[color:var(--line)]">
+  <div class="mx-auto max-w-6xl px-6 pt-20">
+    <div class="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
+      <div>
+        <p class="max-w-sm text-base leading-7 text-[color:var(--text-muted)]" data-i18n="footer.description">
           {t.footer.description}
         </p>
-        <button type="button" class="inline-flex items-center justify-center rounded-md bg-[color:var(--button-primary-bg)] px-4 py-2 text-xs font-semibold text-[color:var(--button-primary-text)]">
-          <span data-footer-resume>{t.footer.resumeCta}</span>
-        </button>
-        <div class="flex items-center gap-4 pt-4">
-          {t.socialLinks.map((social) => (
-            <a
-              href={social.href}
-              target="_blank"
-              rel="noreferrer"
-              class="inline-flex items-center justify-center text-[color:var(--text-muted)] transition hover:text-[color:var(--text)]"
-              aria-label={social.name}
-            >
-              <SocialIcon icon={social.icon} class="h-6 w-6" />
-            </a>
-          ))}
-        </div>
+        <a href="/resume.pdf" class="btn btn-accent mt-6" download>
+          <span data-i18n="footer.resumeCta">{t.footer.resumeCta}</span> <span aria-hidden="true">↓</span>
+        </a>
       </div>
-      <div class="space-y-4 px-0 md:px-10">
-        <h4 class="text-lg font-semibold text-[color:var(--text)]" data-footer-contact>
-          {t.footer.contactTitle}
-        </h4>
-        <div class="space-y-3 text-sm text-[color:var(--text-muted)]">
-          {t.contactDetails.map((detail) => (
-            <p>
-              <span class="block text-[color:var(--text)]">{detail.label}:</span>
-              {detail.value}
-            </p>
+
+      <div>
+        <h4 class="label-mono text-[color:var(--accent)]" data-i18n="footer.contactTitle">{t.footer.contactTitle}</h4>
+        <ul class="mt-5 space-y-3 text-sm">
+          {t.contactDetails.map((d) => (
+            <li>
+              <span class="label-mono block text-[color:var(--text-subtle)]">{d.label}</span>
+              {d.value}
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
-      <div class="space-y-4 pl-0 md:pl-10">
-        <h4 class="text-lg font-semibold text-[color:var(--text)]" data-footer-menu>
-          {t.footer.menuTitle}
-        </h4>
-        <nav class="flex flex-col gap-2 text-sm text-[color:var(--text-muted)]">
-          {t.navLinks.map((link) => (
-            <a href={link.href} class="transition hover:text-[color:var(--text)]">
-              {link.label}
-            </a>
+
+      <div>
+        <h4 class="label-mono text-[color:var(--accent)]" data-i18n="footer.menuTitle">{t.footer.menuTitle}</h4>
+        <nav class="mt-5 flex flex-col gap-2 font-display text-xl font-bold">
+          {t.navLinks.map((l, i) => (
+            <a href={l.href} class="w-fit transition hover:text-[color:var(--accent)]" data-i18n={`navLinks.${i}.label`}>{l.label}</a>
           ))}
         </nav>
       </div>
     </div>
-    <div class="py-4">
-      <p class="text-center text-xs text-[color:var(--text-subtle)]" data-footer-copyright>
-        {t.footer.copyright}
-      </p>
+
+    <p class="mt-16 select-none text-center font-display text-[clamp(3rem,14.5vw,13rem)] font-extrabold uppercase leading-[0.8] tracking-tighter text-[color:var(--accent)]" aria-hidden="true">
+      Hesdin
+    </p>
+
+    <div class="flex flex-col items-center justify-between gap-4 border-t border-[color:var(--border)] py-6 sm:flex-row">
+      <p class="label-mono text-[color:var(--text-subtle)]" data-i18n="footer.copyright">{t.footer.copyright}</p>
+      <div class="flex items-center gap-3">
+        {t.socialLinks.map((s) => (
+          <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.name} class="transition hover:text-[color:var(--accent)]">
+            <SocialIcon icon={s.icon} class="h-5 w-5" />
+          </a>
+        ))}
+      </div>
     </div>
   </div>
 </footer>

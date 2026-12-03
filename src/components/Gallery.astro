@@ -3,132 +3,55 @@ import { content } from '../data/content.js';
 import SectionTitle from './ui/SectionTitle.astro';
 
 const t = content.id;
+const rotations = ['-rotate-1', 'rotate-1', '-rotate-[0.5deg]', 'rotate-[1.5deg]'];
 ---
 
-<section id="gallery" class="py-20">
+<section id="gallery" class="overflow-hidden py-28">
   <div class="mx-auto max-w-6xl px-6">
-    <div class="flex flex-wrap items-start justify-between gap-6">
-      <div class="space-y-4">
-        <SectionTitle title={t.gallery.title} />
-        <p class="text-sm text-[color:var(--text-muted)]">
-          {t.gallery.counter}
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionTitle title={t.gallery.title} index="04" i18n="gallery.title" />
+      <div class="flex items-center gap-3">
+        <button type="button" id="gallery-prev" class="btn !h-12 !w-12 !p-0" aria-label="Previous">←</button>
+        <button type="button" id="gallery-next" class="btn btn-accent !h-12 !w-12 !p-0" aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gallery-list" class="hide-scrollbar mt-14 flex snap-x snap-mandatory gap-8 overflow-x-auto px-6 pb-10 pt-4 sm:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]">
+    {t.gallery.items.map((item, i) => (
+      <article class:list={['gallery-card w-[300px] shrink-0 snap-start sm:w-[380px]', rotations[i % rotations.length]]}>
+        <button
+          type="button"
+          data-gallery-open={i}
+          class="brut brut-hover block w-full overflow-hidden !rounded-2xl p-2 text-left"
+          aria-label={`Open ${item.title}`}
+        >
+          <span class="block aspect-[4/3] overflow-hidden rounded-xl">
+            <img src={item.image} alt={item.title} loading="lazy" class="gallery-image h-full w-full object-cover object-top" />
+          </span>
+        </button>
+        <div class="mt-5 flex items-baseline gap-3">
+          <span class="label-mono text-[color:var(--accent)]">0{i + 1}</span>
+          <h3 class="text-xl font-extrabold" data-i18n={`gallery.items.${i}.title`}>{item.title}</h3>
+        </div>
+        <p class="mt-2 text-sm leading-6 text-[color:var(--text-muted)]" data-i18n={`gallery.items.${i}.description`}>
+          {item.description}
         </p>
-      </div>
-      <div class="flex items-center gap-2">
-        <button
-          type="button"
-          id="gallery-prev"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--border)] text-[color:var(--text-muted)] transition hover:border-[color:var(--border-strong)] hover:text-[color:var(--text)]"
-          aria-label="Previous"
-        >
-          ←
-        </button>
-        <button
-          type="button"
-          id="gallery-next"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--border)] text-[color:var(--text-muted)] transition hover:border-[color:var(--border-strong)] hover:text-[color:var(--text)]"
-          aria-label="Next"
-        >
-          →
-        </button>
-      </div>
-    </div>
-    <div
-      id="gallery-list"
-      class="mt-10 flex gap-10 overflow-x-auto pb-6"
-    >
-      {t.gallery.items.map((item, index) => (
-        <article class="w-[340px] shrink-0">
-          <div class="rounded-xl border border-[color:var(--border)] bg-[color:var(--surface)] p-2 backdrop-blur-sm">
-            <button
-              type="button"
-              data-gallery-open={index}
-              class="gallery-image-wrapper relative aspect-[4/3] w-full overflow-hidden rounded-lg"
-              aria-label={`Open ${item.title}`}
-            >
-              <img
-                src={item.image}
-                alt={item.title}
-                class="gallery-image h-full w-full object-cover object-top"
-                loading="lazy"
-              />
-              <div class="absolute inset-0 bg-black/30 transition-opacity duration-300 gallery-overlay"></div>
-            </button>
-          </div>
-          <h3 class="mt-4 text-lg font-semibold text-[color:var(--text)]">
-            {item.title}
-          </h3>
-          <p class="mt-2 text-sm leading-6 text-[color:var(--text-muted)]">
-            {item.description}
-          </p>
-          {t.gallery.cta && (
-            <button type="button" class="mt-3 text-sm font-semibold text-[color:var(--text-muted)]">
-              {t.gallery.cta}
-            </button>
-          )}
-        </article>
-      ))}
-    </div>
+      </article>
+    ))}
   </div>
 </section>
 
 <!-- Lightbox -->
-<div
-  id="gallery-lightbox"
-  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4"
-  role="dialog"
-  aria-modal="true"
->
-  <div class="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-4" onclick="event.stopPropagation()">
-    <button
-      type="button"
-      onclick="window.closeLightbox()"
-      class="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--border-strong)] bg-[color:var(--surface-strong)] text-[color:var(--text)] shadow-[0_10px_30px_var(--shadow-soft)] transition hover:bg-[color:var(--surface)]"
-      aria-label="Close image"
-    >
-      ✕
-    </button>
-    <div class="absolute left-3 top-3 z-10 flex items-center gap-2">
-      <button
-        type="button"
-        id="gallery-zoom-out"
-        onclick="window.galleryZoomOut()"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--border-strong)] bg-[color:var(--surface-strong)] text-[color:var(--text)] shadow-[0_10px_30px_var(--shadow-soft)] transition hover:bg-[color:var(--surface)] disabled:cursor-not-allowed disabled:opacity-50"
-        aria-label="Zoom out"
-        disabled
-      >
-        −
-      </button>
-      <button
-        type="button"
-        id="gallery-zoom-in"
-        onclick="window.galleryZoomIn()"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--border-strong)] bg-[color:var(--surface-strong)] text-[color:var(--text)] shadow-[0_10px_30px_var(--shadow-soft)] transition hover:bg-[color:var(--surface)] disabled:cursor-not-allowed disabled:opacity-50"
-        aria-label="Zoom in"
-      >
-        +
-      </button>
+<div id="gallery-lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-[#15120f]/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Preview">
+  <div class="brut relative w-full max-w-4xl p-3">
+    <button type="button" id="gallery-close" class="btn btn-accent absolute -right-3 -top-3 z-10 !h-11 !w-11 !p-0" aria-label="Close">✕</button>
+    <div class="max-h-[70vh] overflow-auto rounded-xl">
+      <img id="lightbox-img" src="" alt="" class="w-full" />
     </div>
-    <div
-      id="gallery-container"
-      class="relative h-[70vh] w-full overflow-hidden"
-      onclick="window.closeLightbox()"
-    >
-      <div
-        data-lightbox-inner
-        class="absolute inset-0"
-        style="transform: translate(0px, 0px) scale(1); transform-origin: center;"
-      >
-        <img
-          src=""
-          alt=""
-          class="h-full w-full object-contain transition-transform duration-200 pointer-events-none"
-        />
-      </div>
-    </div>
-    <div class="mt-4 space-y-1">
-      <p class="text-base font-semibold text-[color:var(--text)]" data-lightbox-title></p>
-      <p class="text-sm text-[color:var(--text-muted)]" data-lightbox-desc></p>
+    <div class="px-2 pb-1 pt-4">
+      <p class="font-display text-xl font-extrabold" id="lightbox-title"></p>
+      <p class="mt-1 text-sm text-[color:var(--text-muted)]" id="lightbox-desc"></p>
     </div>
   </div>
 </div>
@@ -136,166 +59,39 @@ const t = content.id;
 <script>
   import { content } from '../data/content.js';
 
-  // Store gallery data for lightbox
-  window.__galleryData = content.en.gallery;
+  const list = document.getElementById('gallery-list');
+  const box = document.getElementById('gallery-lightbox');
 
-  let activeItem = null;
-  let zoom = 1;
-  let offset = { x: 0, y: 0 };
-  let isDragging = false;
-  let dragStart = { x: 0, y: 0 };
-  let lastOffset = { x: 0, y: 0 };
+  const scrollStep = (dir: number) => {
+    const card = list?.querySelector('article') as HTMLElement | null;
+    if (!list || !card) return;
+    list.scrollBy({ left: dir * (card.offsetWidth + 32), behavior: 'smooth' });
+  };
+  document.getElementById('gallery-prev')?.addEventListener('click', () => scrollStep(-1));
+  document.getElementById('gallery-next')?.addEventListener('click', () => scrollStep(1));
 
-  // Init prev/next
-  document.getElementById('gallery-prev')?.addEventListener('click', () => {
-    const list = document.getElementById('gallery-list');
-    if (!list) return;
-    const firstItem = list.querySelector('article');
-    if (!firstItem) return;
-    const step = firstItem.getBoundingClientRect().width + 40;
-    list.scrollBy({ left: -step, behavior: 'smooth' });
-  });
-
-  document.getElementById('gallery-next')?.addEventListener('click', () => {
-    const list = document.getElementById('gallery-list');
-    if (!list) return;
-    const firstItem = list.querySelector('article');
-    if (!firstItem) return;
-    const step = firstItem.getBoundingClientRect().width + 40;
-    list.scrollBy({ left: step, behavior: 'smooth' });
-  });
-
-  // Init gallery item clicks
-  document.querySelectorAll('[data-gallery-open]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const index = parseInt(btn.getAttribute('data-gallery-open'));
-      openLightbox(index);
-    });
-  });
-
-  function openLightbox(index) {
-    const t = content[window.currentLanguage || 'en'];
-    if (!t.gallery.items[index]) return;
-
-    activeItem = t.gallery.items[index];
-    zoom = 1;
-    offset = { x: 0, y: 0 };
-    lastOffset = { x: 0, y: 0 };
-
-    const lightbox = document.getElementById('gallery-lightbox');
-    if (!lightbox) return;
-
-    const img = lightbox.querySelector('img');
-    const title = lightbox.querySelector('[data-lightbox-title]');
-    const desc = lightbox.querySelector('[data-lightbox-desc]');
-
-    if (img) {
-      img.src = activeItem.image;
-      img.alt = activeItem.title;
-    }
-    if (title) title.textContent = activeItem.title;
-    if (desc) desc.textContent = activeItem.description;
-
-    lightbox.classList.remove('hidden');
-    lightbox.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-  }
-
-  window.closeLightbox = function() {
-    const lightbox = document.getElementById('gallery-lightbox');
-    if (!lightbox) return;
-
-    lightbox.classList.add('hidden');
-    lightbox.classList.remove('flex');
+  const close = () => {
+    box?.classList.add('hidden');
+    box?.classList.remove('flex');
     document.body.style.overflow = '';
-    activeItem = null;
   };
 
-  window.galleryZoomIn = function() {
-    zoom = Math.min(2.5, zoom + 0.25);
-    updateTransform();
-  };
-
-  window.galleryZoomOut = function() {
-    zoom = Math.max(1, zoom - 0.25);
-    updateTransform();
-  };
-
-  function updateTransform() {
-    const inner = document.querySelector('[data-lightbox-inner]');
-    if (!inner) return;
-
-    if (zoom <= 1) {
-      offset = { x: 0, y: 0 };
-      lastOffset = { x: 0, y: 0 };
-    }
-
-    inner.style.transform = `translate(${offset.x}px, ${offset.y}px) scale(${zoom})`;
-    inner.style.touchAction = zoom > 1 ? 'none' : 'auto';
-
-    const zoomOutBtn = document.getElementById('gallery-zoom-out');
-    const zoomInBtn = document.getElementById('gallery-zoom-in');
-    if (zoomOutBtn) (zoomOutBtn as HTMLButtonElement).disabled = zoom <= 1;
-    if (zoomInBtn) (zoomInBtn as HTMLButtonElement).disabled = zoom >= 2.5;
-  }
-
-  // Init drag
-  const container = document.getElementById('gallery-container');
-  if (container) {
-    container.addEventListener('pointerdown', (e) => {
-      if (zoom <= 1) return;
-      isDragging = true;
-      dragStart = { x: e.clientX, y: e.clientY };
-      e.preventDefault();
-      container.setPointerCapture(e.pointerId);
+  document.querySelectorAll('[data-gallery-open]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = content[window.currentLanguage as 'en' | 'id'].gallery.items[Number(btn.getAttribute('data-gallery-open'))];
+      if (!item || !box) return;
+      const img = document.getElementById('lightbox-img') as HTMLImageElement;
+      img.src = item.image;
+      img.alt = item.title;
+      document.getElementById('lightbox-title')!.textContent = item.title;
+      document.getElementById('lightbox-desc')!.textContent = item.description;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      document.body.style.overflow = 'hidden';
     });
-
-    container.addEventListener('pointermove', (e) => {
-      if (!isDragging || zoom <= 1) return;
-      const dx = e.clientX - dragStart.x;
-      const dy = e.clientY - dragStart.y;
-      const dragFactor = 0.25;
-      const maxStep = 28;
-
-      const nextOffset = clampOffset({
-        x: lastOffset.x + Math.max(-maxStep, Math.min(maxStep, dx * dragFactor)),
-        y: lastOffset.y + Math.max(-maxStep, Math.min(maxStep, dy * dragFactor)),
-      });
-
-      lastOffset = nextOffset;
-      offset = nextOffset;
-      updateTransform();
-    });
-
-    container.addEventListener('pointerup', (e) => {
-      if (!isDragging) return;
-      isDragging = false;
-      container.releasePointerCapture(e.pointerId);
-    });
-
-    container.addEventListener('pointerleave', () => {
-      isDragging = false;
-    });
-  }
-
-  function clampOffset(nextOffset: { x: number; y: number }) {
-    const container = document.getElementById('gallery-container');
-    if (!container) return nextOffset;
-
-    const { width, height } = container.getBoundingClientRect();
-    const maxX = Math.max(0, (width * (zoom - 1)) / 2);
-    const maxY = Math.max(0, (height * (zoom - 1)) / 2);
-
-    return {
-      x: Math.min(maxX, Math.max(-maxX, nextOffset.x)),
-      y: Math.min(maxY, Math.max(-maxY, nextOffset.y)),
-    };
-  }
-
-  // Close on escape
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      window.closeLightbox();
-    }
   });
+
+  document.getElementById('gallery-close')?.addEventListener('click', close);
+  box?.addEventListener('click', (e) => e.target === box && close());
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
 </script>

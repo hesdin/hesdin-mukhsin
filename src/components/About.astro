@@ -1,36 +1,38 @@
 ---
 import { content } from '../data/content.js';
-import Button from './ui/Button.astro';
 import SectionTitle from './ui/SectionTitle.astro';
 
 const t = content.id;
 ---
 
-<section id="about" class="py-20">
-  <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[1fr_1.2fr]">
-    <div class="rounded-2xl border border-[color:var(--border)] bg-[color:var(--surface)] p-4">
-      <img
-        src="/images/hesdin-photo.jpeg"
-        alt="Hesdin portrait"
-        width="640"
-        height="640"
-        class="h-auto w-full rounded-xl"
-      />
+<section id="about" class="py-28">
+  <div class="mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-[1fr_1.2fr]">
+    <div class="reveal relative">
+      <div class="brut rotate-2 overflow-hidden !rounded-[2rem] bg-[color:var(--mint)] p-3">
+        <img
+          src="/images/hesdin-img.png"
+          alt="Hesdin portrait"
+          width="640"
+          height="640"
+          loading="lazy"
+          class="aspect-square w-full rounded-[1.4rem] bg-[color:var(--accent-soft)] object-cover"
+        />
+      </div>
+      <span class="label-mono absolute -bottom-4 right-4 -rotate-3 rounded-full border-2 border-[color:var(--line)] bg-[color:var(--accent)] px-4 py-2 text-[#15120f] shadow-[3px_3px_0_var(--line)]">
+        Makassar, ID
+      </span>
     </div>
-    <div class="space-y-6">
-      <SectionTitle title={t.about.title} subtitle={t.about.subtitle} />
-      {t.about.paragraphs.map((paragraph, index) => (
-        <p class="text-sm leading-7 text-[color:var(--text-muted)]" data-about-paragraph={index}>
-          {paragraph}
-        </p>
-      ))}
-      <div class="flex flex-wrap gap-4">
-        <Button href={t.about.resumeUrl} variant="primary">
-          <span data-about-cta-primary>{t.about.ctaPrimary}</span>
-        </Button>
-        <Button href="#contact" variant="secondary">
-          <span data-about-cta-secondary>{t.about.ctaSecondary}</span>
-        </Button>
+
+    <div class="space-y-8">
+      <SectionTitle title={t.about.title} subtitle={t.about.subtitle} index="05" i18n="about.title" subtitleI18n="about.subtitle" />
+      <div class="reveal space-y-5 text-base leading-8 text-[color:var(--text-muted)]">
+        {t.about.paragraphs.map((p, i) => <p data-i18n={`about.paragraphs.${i}`}>{p}</p>)}
+      </div>
+      <div class="reveal flex flex-wrap gap-4">
+        <a href={t.about.resumeUrl} class="btn btn-accent" download>
+          <span data-i18n="about.ctaPrimary">{t.about.ctaPrimary}</span> <span aria-hidden="true">↓</span>
+        </a>
+        <a href="#contact" class="btn"><span data-i18n="about.ctaSecondary">{t.about.ctaSecondary}</span></a>
       </div>
     </div>
   </div>

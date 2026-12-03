@@ -3,47 +3,28 @@ import { content } from '../data/content.js';
 import SectionTitle from './ui/SectionTitle.astro';
 
 const t = content.id;
-const midpoint = Math.ceil(t.faq.items.length / 2);
-const firstColumn = t.faq.items.slice(0, midpoint);
-const secondColumn = t.faq.items.slice(midpoint);
 ---
 
-<section id="faq" class="py-20">
-  <div class="mx-auto max-w-6xl px-6">
-    <div class="text-center">
-      <SectionTitle
-        title={t.faq.title}
-        subtitle={t.faq.subtitle}
-        align="center"
-      />
+<section id="faq" class="border-y-2 border-[color:var(--line)] bg-[color:var(--accent-soft)] py-28 text-[#15120f]">
+  <div class="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[1fr_1.5fr]">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <SectionTitle title={t.faq.title} subtitle={t.faq.subtitle} index="06" i18n="faq.title" subtitleI18n="faq.subtitle" />
+      <p class="serif-italic mt-6 hidden text-7xl leading-none text-[#15120f]/20 lg:block" aria-hidden="true">?</p>
     </div>
-    <div class="mt-12 grid gap-10 lg:grid-cols-2">
-      <div class="space-y-4">
-        {firstColumn.map((item, index) => (
-          <details class="group border-b border-[color:var(--border)] py-4">
-            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-[color:var(--text-muted)]">
-              <span data-faq-question={index}>{item.question}</span>
-              <span class="text-lg text-[color:var(--text-subtle)] transition group-open:rotate-45">+</span>
-            </summary>
-            <p class="mt-3 text-sm leading-6 text-[color:var(--text-muted)]" data-faq-answer={index}>
-              {item.answer}
-            </p>
-          </details>
-        ))}
-      </div>
-      <div class="space-y-4">
-        {secondColumn.map((item, index) => (
-          <details class="group border-b border-[color:var(--border)] py-4">
-            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-[color:var(--text-muted)]">
-              <span data-faq-question={midpoint + index}>{item.question}</span>
-              <span class="text-lg text-[color:var(--text-subtle)] transition group-open:rotate-45">+</span>
-            </summary>
-            <p class="mt-3 text-sm leading-6 text-[color:var(--text-muted)]" data-faq-answer={midpoint + index}>
-              {item.answer}
-            </p>
-          </details>
-        ))}
-      </div>
+
+    <div class="space-y-4">
+      {t.faq.items.map((item, i) => (
+        <details class="group reveal rounded-2xl border-2 border-[#15120f] bg-[#fffaf0] shadow-[4px_4px_0_#15120f] transition open:bg-white">
+          <summary class="flex cursor-pointer items-center gap-4 p-5 pr-4 font-display text-lg font-bold leading-snug">
+            <span class="label-mono text-[#ff5a1f]">0{i + 1}</span>
+            <span class="flex-1" data-i18n={`faq.items.${i}.question`}>{item.question}</span>
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#15120f] text-lg transition-transform group-open:rotate-45 group-open:bg-[#ff5a1f]" aria-hidden="true">+</span>
+          </summary>
+          <p class="px-5 pb-5 pl-[3.75rem] text-[0.95rem] leading-7 text-[#15120f]/75" data-i18n={`faq.items.${i}.answer`}>
+            {item.answer}
+          </p>
+        </details>
+      ))}
     </div>
   </div>
 </section>
