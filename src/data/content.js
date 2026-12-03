@@ -190,6 +190,8 @@ export const content = {
     },
     contact: {
       label: "Contact me",
+      whatsappCta: "Chat on WhatsApp",
+      whatsappText: "Hello Hesdin, I would like to discuss a project.",
       title: "Get in touch",
       description:
         "Tell me about your needs, and I'll respond with scope, timeline, and next steps.",
@@ -197,7 +199,16 @@ export const content = {
         fullName: "Full name",
         email: "Email address",
         phone: "Phone Number",
-        subject: "Subject",
+        subject: "I'm interested in",
+        subjectPlaceholder: "Choose a topic",
+        subjectOptions: [
+          "Company / business website",
+          "Custom system (admin, dashboard, etc.)",
+          "Backend & API",
+          "Mobile app (iOS & Android)",
+          "Technology consulting",
+          "Something else",
+        ],
         message: "Write your message here",
         cta: "Send Message",
       },
@@ -428,6 +439,8 @@ export const content = {
     },
     contact: {
       label: "Hubungi saya",
+      whatsappCta: "Chat via WhatsApp",
+      whatsappText: "Halo Hesdin, saya ingin berdiskusi tentang project.",
       title: "Mari terhubung",
       description:
         "Ceritakan kebutuhan Anda, saya akan balas dengan scope, timeline, dan langkah berikutnya.",
@@ -435,7 +448,16 @@ export const content = {
         fullName: "Nama lengkap",
         email: "Alamat email",
         phone: "Nomor telepon",
-        subject: "Subjek",
+        subject: "Saya tertarik dengan",
+        subjectPlaceholder: "Pilih topik",
+        subjectOptions: [
+          "Website perusahaan / bisnis",
+          "Sistem kustom (admin, dashboard, dll.)",
+          "Backend & API",
+          "Aplikasi mobile (iOS & Android)",
+          "Konsultasi teknologi",
+          "Lainnya",
+        ],
         message: "Tulis pesan Anda di sini",
         cta: "Kirim Pesan",
       },

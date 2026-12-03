@@ -10,7 +10,7 @@ const techs = t.techStack.map((x) => x.name);
 <section id="home" class="relative overflow-hidden pt-32 sm:pt-40">
   <div class="mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-[1.35fr_1fr]">
     <div>
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="rise flex flex-wrap items-center gap-3">
         <span class="chip gap-2 bg-[color:var(--surface)]">
           <span class="relative flex h-2 w-2">
             <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[color:var(--accent)] opacity-75"></span>
@@ -22,19 +22,20 @@ const techs = t.techStack.map((x) => x.name);
       </div>
 
       <h1
-        class="mt-7 text-[clamp(2.6rem,7.2vw,5.6rem)] font-extrabold leading-[0.95] tracking-tighter"
+        style="--d:120ms"
+        class="rise mt-7 text-[clamp(2.6rem,7.2vw,5.6rem)] font-extrabold leading-[0.95] tracking-tighter"
         data-i18n-headline="hero.headline"
       >
         <span>{first}{second ? '.' : ''}</span>
         {second && <br />}
-        {second && <span class="serif-italic text-[color:var(--accent)]">{second}</span>}
+        {second && <span class="serif-italic text-[color:var(--accent-text)]">{second}</span>}
       </h1>
 
-      <p class="mt-7 max-w-xl text-lg leading-8 text-[color:var(--text-muted)]" data-i18n="hero.description">
+      <p style="--d:260ms" class="rise mt-7 max-w-xl text-lg leading-8 text-[color:var(--text-muted)]" data-i18n="hero.description">
         {t.hero.description}
       </p>
 
-      <div class="mt-9 flex flex-wrap items-center gap-4">
+      <div style="--d:380ms" class="rise mt-9 flex flex-wrap items-center gap-4">
         <a href="#contact" class="btn btn-accent">
           <span data-i18n="hero.ctaPrimary">{t.hero.ctaPrimary}</span>
           <span aria-hidden="true">↗</span>
@@ -44,13 +45,14 @@ const techs = t.techStack.map((x) => x.name);
         </a>
       </div>
 
-      <p class="mt-8 max-w-md border-l-4 border-[color:var(--accent)] pl-4 text-sm leading-6 text-[color:var(--text-subtle)]" data-i18n="hero.freelanceDescription">
+      <p style="--d:500ms" class="rise mt-8 max-w-md border-l-4 border-[color:var(--accent)] pl-4 text-sm leading-6 text-[color:var(--text-subtle)]" data-i18n="hero.freelanceDescription">
         {t.hero.freelanceDescription}
       </p>
     </div>
 
-    <div class="relative mx-auto w-full max-w-sm lg:max-w-none">
-      <div class="absolute -right-3 -top-3 h-full w-full rotate-[5deg] rounded-[2rem] border-2 border-[color:var(--line)] bg-[color:var(--accent-soft)]"></div>
+    <div style="--d:250ms" class="rise relative mx-auto w-full max-w-sm lg:max-w-none">
+      <div data-parallax="-0.06" class="relative">
+      <div class="absolute -right-3 -top-3 h-full w-full rotate-[5deg] rounded-[2rem] border-2 border-[color:var(--line)] bg-[color:var(--lavender)]"></div>
       <div class="brut relative -rotate-2 overflow-hidden !rounded-[2rem] p-2">
         <img
           src="/images/hesdin-photo.jpeg"
@@ -70,6 +72,7 @@ const techs = t.techStack.map((x) => x.name);
           </text>
         </svg>
         <span class="font-display text-3xl font-extrabold">2022</span>
+      </div>
       </div>
     </div>
   </div>

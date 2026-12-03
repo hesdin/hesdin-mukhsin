@@ -11,7 +11,7 @@ export const pricingContent = {
     packages: [
       {
         name: "Basic Website",
-        price: "Mulai dari Rp 2.500.000",
+        price: "Mulai dari Rp 2.600.000",
         category: "web",
         features: [
           "1-5 halaman (Home, About, Services, Portfolio, Contact)",
@@ -40,6 +40,7 @@ export const pricingContent = {
           "Animasi ringan (hover & scroll)",
           "Editable content (CMS ringan)",
           "Integrasi WhatsApp / Email / Google Maps",
+          "Maintenance 1 bulan",
         ],
         duration: "Waktu pengerjaan: 10-14 hari",
         revisions: "Revisi: 10x",
@@ -48,7 +49,7 @@ export const pricingContent = {
       },
       {
         name: "Premium Website",
-        price: "Mulai dari Rp 8.000.000",
+        price: "Mulai dari Rp 9.000.000",
         category: "web",
         features: [
           "Unlimited halaman (sesuai scope)",
@@ -58,7 +59,7 @@ export const pricingContent = {
           "Admin panel / dashboard (opsional)",
           "API & database integration",
           "Advanced animation / dark mode",
-          "Maintenance 1 bulan",
+          "Maintenance 2 bulan",
         ],
         duration: "Waktu pengerjaan: 3-5 minggu",
         revisions: "Revisi: Unlimited (selama scope tetap)",
@@ -136,7 +137,7 @@ export const pricingContent = {
     packages: [
       {
         name: "Basic Website",
-        price: "Starting at Rp 2.500.000",
+        price: "Starting at Rp 2.600.000",
         category: "web",
         features: [
           "1-5 pages (Home, About, Services, Portfolio, Contact)",
@@ -165,6 +166,7 @@ export const pricingContent = {
           "Light animations (hover & scroll)",
           "Editable content (lightweight CMS)",
           "WhatsApp / Email / Google Maps integration",
+          "1 month maintenance",
         ],
         duration: "Timeline: 10-14 days",
         revisions: "Revisions: 10x",
@@ -173,7 +175,7 @@ export const pricingContent = {
       },
       {
         name: "Premium Website",
-        price: "Starting at Rp 8.000.000",
+        price: "Starting at Rp 9.000.000",
         category: "web",
         features: [
           "Unlimited pages (based on scope)",
@@ -183,7 +185,7 @@ export const pricingContent = {
           "Admin panel / dashboard (optional)",
           "API & database integration",
           "Advanced animation / dark mode",
-          "1 month maintenance",
+          "2 months maintenance",
         ],
         duration: "Timeline: 3-5 weeks",
         revisions: "Revisions: Unlimited (within scope)",

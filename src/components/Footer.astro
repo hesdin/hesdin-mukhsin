@@ -18,7 +18,7 @@ const t = content.id;
       </div>
 
       <div>
-        <h4 class="label-mono text-[color:var(--accent)]" data-i18n="footer.contactTitle">{t.footer.contactTitle}</h4>
+        <h4 class="label-mono text-[color:var(--accent-text)]" data-i18n="footer.contactTitle">{t.footer.contactTitle}</h4>
         <ul class="mt-5 space-y-3 text-sm">
           {t.contactDetails.map((d) => (
             <li>
@@ -30,16 +30,16 @@ const t = content.id;
       </div>
 
       <div>
-        <h4 class="label-mono text-[color:var(--accent)]" data-i18n="footer.menuTitle">{t.footer.menuTitle}</h4>
+        <h4 class="label-mono text-[color:var(--accent-text)]" data-i18n="footer.menuTitle">{t.footer.menuTitle}</h4>
         <nav class="mt-5 flex flex-col gap-2 font-display text-xl font-bold">
           {t.navLinks.map((l, i) => (
-            <a href={l.href} class="w-fit transition hover:text-[color:var(--accent)]" data-i18n={`navLinks.${i}.label`}>{l.label}</a>
+            <a href={l.href} class="w-fit transition hover:text-[color:var(--accent-text)]" data-i18n={`navLinks.${i}.label`}>{l.label}</a>
           ))}
         </nav>
       </div>
     </div>
 
-    <p class="mt-16 select-none text-center font-display text-[clamp(3rem,14.5vw,13rem)] font-extrabold uppercase leading-[0.8] tracking-tighter text-[color:var(--accent)]" aria-hidden="true">
+    <p class="mt-16 select-none text-center font-display text-[clamp(3rem,14.5vw,13rem)] font-extrabold uppercase leading-[0.8] tracking-tighter text-[color:var(--accent-text)]" aria-hidden="true">
       Hesdin
     </p>
 
@@ -47,7 +47,7 @@ const t = content.id;
       <p class="label-mono text-[color:var(--text-subtle)]" data-i18n="footer.copyright">{t.footer.copyright}</p>
       <div class="flex items-center gap-3">
         {t.socialLinks.map((s) => (
-          <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.name} class="transition hover:text-[color:var(--accent)]">
+          <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.name} class="transition hover:text-[color:var(--accent-text)]">
             <SocialIcon icon={s.icon} class="h-5 w-5" />
           </a>
         ))}

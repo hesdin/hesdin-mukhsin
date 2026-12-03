@@ -10,10 +10,10 @@ const themeIcons = `
 ---
 
 <header class="fixed inset-x-0 top-4 z-50 px-4">
-  <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border-2 border-[color:var(--line)] bg-[color:var(--surface-nav)] py-2 pl-5 pr-2 shadow-[4px_4px_0_var(--line)]">
+  <div class="mx-auto flex max-w-[1120px] items-center justify-between gap-3 rounded-full border-2 border-[color:var(--line)] bg-[color:var(--surface-nav)] py-2 pl-5 pr-2 shadow-[4px_4px_0_var(--line)]">
     <a href="/" class="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight" aria-label="Hesdin Mukhsin">
       <span class="inline-block h-3 w-3 rounded-full bg-[color:var(--accent)] ring-2 ring-[color:var(--line)]"></span>
-      <span>hesdin<span class="text-[color:var(--accent)]">.</span></span>
+      <span>hesdin<span class="text-[color:var(--accent-text)]">.</span></span>
     </a>
 
     <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
@@ -29,10 +29,16 @@ const themeIcons = `
     </nav>
 
     <div class="flex items-center gap-2">
-      <div class="flex items-center rounded-full border-2 border-[color:var(--line)] p-0.5" role="group" aria-label="Language">
-        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false" onclick="window.setLanguage('en')">EN</button>
-        <button type="button" class="lang-btn" data-lang-btn="id" aria-pressed="true" onclick="window.setLanguage('id')">ID</button>
-      </div>
+      <button
+        type="button"
+        data-lang-toggle
+        onclick="window.setLanguage(window.currentLanguage === 'id' ? 'en' : 'id')"
+        class="inline-flex h-9 min-w-[3rem] items-center justify-center gap-1.5 rounded-full border-2 border-[color:var(--line)] px-3 text-xs font-bold tracking-wide transition hover:bg-[color:var(--surface-strong)]"
+        aria-label="Change language"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-3.5 w-3.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span data-lang-label>ID</span>
+      </button>
       <button
         type="button"
         onclick="window.toggleTheme()"
@@ -57,7 +63,7 @@ const themeIcons = `
 
   <div
     id="mobile-menu"
-    class="mx-auto mt-3 hidden max-w-5xl rounded-3xl border-2 border-[color:var(--line)] bg-[color:var(--surface-nav)] p-5 shadow-[4px_4px_0_var(--line)] md:hidden"
+    class="mx-auto mt-3 hidden max-w-[1120px] rounded-3xl border-2 border-[color:var(--line)] bg-[color:var(--surface-nav)] p-5 shadow-[4px_4px_0_var(--line)] md:hidden"
   >
     <nav class="flex flex-col" aria-label="Mobile">
       {t.navLinks.map((link, i) => (

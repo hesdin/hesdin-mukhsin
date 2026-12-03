@@ -21,7 +21,7 @@ const twitterHandle = "@edinmukhsin";
 ---
 
 <!doctype html>
-<html lang="id" data-theme="light">
+<html lang="id" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -65,7 +65,7 @@ const twitterHandle = "@edinmukhsin";
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
-    <meta name="theme-color" content="#f3ede1" />
+    <meta name="theme-color" content="#15120f" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -205,11 +205,12 @@ const twitterHandle = "@edinmukhsin";
     })} />
   </head>
   <body class="bg-[color:var(--bg)] text-[color:var(--text)] antialiased">
+    <div class="scroll-progress" aria-hidden="true"></div>
     <slot />
     <script is:inline>
       (function() {
         var stored = localStorage.getItem('theme');
-        var theme = stored || 'light';
+        var theme = stored || 'dark';
         document.documentElement.setAttribute('data-theme', theme);
 
         window.toggleTheme = function() {
@@ -245,13 +246,44 @@ const twitterHandle = "@edinmukhsin";
             });
           }, { threshold: 0.12 })
         : null;
-      document.querySelectorAll('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('is-visible')));
+      // Stagger siblings that reveal together (max 4 steps so nothing feels slow)
+      const seen = new Map<Element, number>();
+      document.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
+        const parent = el.parentElement!;
+        const i = seen.get(parent) ?? 0;
+        seen.set(parent, i + 1);
+        el.style.setProperty('--reveal-delay', `${Math.min(i, 4) * 90}ms`);
+        io ? io.observe(el) : el.classList.add('is-visible');
+      });
+
+      // Scroll progress + gentle parallax (one rAF-throttled handler)
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const bar = document.querySelector<HTMLElement>('.scroll-progress');
+      const para = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar?.style.setProperty('--p', String(max > 0 ? window.scrollY / max : 0));
+        if (reduce || window.innerWidth < 1024) return;
+        para.forEach((el) => {
+          const speed = parseFloat(el.dataset.parallax || '0');
+          const r = el.getBoundingClientRect();
+          const center = r.top + r.height / 2 - window.innerHeight / 2;
+          el.style.setProperty('--py', `${(-center * speed).toFixed(1)}px`);
+        });
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
 
       const sync = () => {
         const lang = window.currentLanguage;
         applyI18n(lang);
-        document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
-          btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang-btn') === lang));
+        document.querySelectorAll('[data-lang-label]').forEach((el) => {
+          el.textContent = lang.toUpperCase();
         });
       };
       sync();
