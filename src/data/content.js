@@ -87,6 +87,14 @@ export const content = {
       featuredCta: "View demo →",
       items: [
         {
+          title: "SmartSchool Disdik Sulsel",
+          description:
+            "A learning app for the South Sulawesi Provincial Education Office. Teachers write and manage questions, including math formulas and imports from Word, then build practice packages. Students take the exam online and get their score, ranking, and answer explanations. A separate part lets teachers upload broadcast lessons for the studio operator.",
+          image: "/images/projects/smartschool.webp",
+          link: "https://app-smartschooldisdik.sulselprov.go.id",
+          tags: ["Government", "Education", "Online Exam"],
+        },
+        {
           title: "WZCRM Memberships",
           description:
             "A system for a restaurant chain. Customers can order and collect member points, and dozens of branches run on one single system.",
@@ -315,6 +323,14 @@ export const content = {
       title: "Beberapa Hasil Kerja Saya",
       featuredCta: "Lihat demo →",
       items: [
+        {
+          title: "SmartSchool Disdik Sulsel",
+          description:
+            "Aplikasi belajar untuk Dinas Pendidikan Provinsi Sulawesi Selatan. Guru menulis dan mengelola soal, termasuk rumus matematika dan impor dari Word, lalu menyusun paket latihan. Siswa mengerjakan ujian secara online dan mendapat nilai, peringkat, serta pembahasan. Ada juga bagian untuk guru mengunggah materi siaran bagi operator studio.",
+          image: "/images/projects/smartschool.webp",
+          link: "https://app-smartschooldisdik.sulselprov.go.id",
+          tags: ["Pemerintahan", "Pendidikan", "Ujian Online"],
+        },
         {
           title: "WZCRM Memberships",
           description:
