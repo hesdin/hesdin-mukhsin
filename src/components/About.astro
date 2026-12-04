@@ -33,10 +33,7 @@ const t = content.id;
         {t.about.paragraphs.map((p, i) => <p data-i18n={`about.paragraphs.${i}`}>{p}</p>)}
       </div>
       <div class="reveal flex flex-wrap gap-4">
-        <a href={t.about.resumeUrl} class="btn btn-accent" download>
-          <span data-i18n="about.ctaPrimary">{t.about.ctaPrimary}</span> <span aria-hidden="true">↓</span>
-        </a>
-        <a href="#contact" class="btn"><span data-i18n="about.ctaSecondary">{t.about.ctaSecondary}</span></a>
+        <a href="#contact" class="btn btn-accent"><span data-i18n="about.ctaSecondary">{t.about.ctaSecondary}</span></a>
       </div>
     </div>
   </div>

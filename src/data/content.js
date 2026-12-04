@@ -175,8 +175,6 @@ export const content = {
         { title: "Build", desc: "I build it and update you along the way." },
         { title: "Launch", desc: "You get a working result, plus help after it goes live." },
       ],
-      ctaPrimary: "Download My CV",
-      resumeUrl: "/resume.pdf",
       ctaSecondary: "Contact Me",
     },
     faq: {
@@ -246,7 +244,6 @@ export const content = {
       brand: "Hesdin Mukhsin",
       description:
         "Hesdin, a freelance web developer who builds websites, apps, and systems for whatever you need.",
-      resumeCta: "My CV",
       contactTitle: "Contact me",
       menuTitle: "Menu",
       copyright:
@@ -421,8 +418,6 @@ export const content = {
         { title: "Bangun", desc: "Saya kerjakan dan rutin memberi kabar perkembangannya." },
         { title: "Rilis", desc: "Hasil siap dipakai, dan saya bantu setelah online." },
       ],
-      ctaPrimary: "Unduh CV Saya",
-      resumeUrl: "/resume.pdf",
       ctaSecondary: "Hubungi Saya",
     },
     faq: {
@@ -492,7 +487,6 @@ export const content = {
       brand: "Hesdin Mukhsin",
       description:
         "Hesdin, freelance web developer yang membuatkan website, aplikasi, dan sistem sesuai kebutuhan Anda.",
-      resumeCta: "CV Saya",
       contactTitle: "Hubungi saya",
       menuTitle: "Menu",
       copyright:
