@@ -8,15 +8,19 @@ const t = content.id;
 <section id="about" class="py-28">
   <div class="mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-[1fr_1.2fr]">
     <div class="reveal relative">
-      <div class="brut rotate-2 overflow-hidden !rounded-[2rem] bg-[color:var(--lavender)] p-3">
-        <img
-          src="/images/hesdin-photo.jpeg"
-          alt="Hesdin portrait"
-          width="640"
-          height="640"
-          loading="lazy"
-          class="aspect-[4/5] w-full rounded-[1.4rem] bg-[color:var(--lavender)] object-cover grayscale-[20%]"
-        />
+      <div class="brut rotate-2 overflow-hidden !rounded-[2rem] bg-[color:var(--lavender)] p-6">
+        <p class="label-mono mb-5 text-[#15120f]" data-i18n="about.stepsTitle">{t.about.stepsTitle}</p>
+        <ol class="space-y-3">
+          {t.about.steps.map((step, i) => (
+            <li class="flex gap-4 rounded-2xl border-2 border-[color:var(--line)] bg-[color:var(--surface)] p-4">
+              <span class="font-display text-2xl font-extrabold text-[color:var(--accent)]">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <p class="font-bold" data-i18n={`about.steps.${i}.title`}>{step.title}</p>
+                <p class="text-sm leading-6 text-[color:var(--text-muted)]" data-i18n={`about.steps.${i}.desc`}>{step.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
       <span class="label-mono absolute -bottom-4 right-4 -rotate-3 rounded-full border-2 border-[color:var(--line)] bg-[color:var(--accent)] px-4 py-2 text-[#15120f] shadow-[3px_3px_0_var(--line)]">
         Makassar, ID

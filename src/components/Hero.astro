@@ -5,6 +5,7 @@ const t = content.id;
 const [first, ...rest] = t.hero.headline.split('.');
 const second = rest.join('.').trim();
 const techs = t.techStack.map((x) => x.name);
+const cardBuilds = t.techStack.filter((x) => !x.hideInCard).slice(0, 3).map((x) => x.name);
 ---
 
 <section id="home" class="relative overflow-hidden pt-32 sm:pt-40">
@@ -23,7 +24,7 @@ const techs = t.techStack.map((x) => x.name);
 
       <h1
         style="--d:120ms"
-        class="rise mt-7 text-[clamp(2.3rem,5.6vw,4.6rem)] font-extrabold leading-[0.95] tracking-tighter"
+        class="rise mt-7 text-[clamp(2rem,4.4vw,3.6rem)] font-extrabold leading-[0.95] tracking-tighter"
         data-i18n-headline="hero.headline"
       >
         <span>{first}{second ? '.' : ''}</span>
@@ -49,41 +50,49 @@ const techs = t.techStack.map((x) => x.name);
       </p>
     </div>
 
-    <div style="--d:250ms" class="rise relative mx-auto w-full max-w-sm lg:max-w-none">
+    <div style="--d:250ms" class="rise relative mx-auto w-full min-w-0 max-w-sm lg:max-w-none">
       <div data-parallax="-0.06" class="relative">
       <div class="absolute -right-3 -top-3 h-full w-full rotate-[5deg] rounded-[2rem] border-2 border-[color:var(--line)] bg-[color:var(--lavender)]"></div>
-      <div class="brut relative -rotate-2 overflow-hidden !rounded-[2rem] p-2">
-        <img
-          src="/images/hesdin-photo.jpeg"
-          alt="Hesdin Mukhsin"
-          width="640"
-          height="640"
-          class="aspect-[4/5] w-full rounded-[1.5rem] object-cover grayscale-[20%]"
-          fetchpriority="high"
-        />
+      <div class="brut relative -rotate-2 overflow-hidden !rounded-[2rem] p-0">
+        <div class="flex items-center gap-2 border-b-2 border-[color:var(--line)] px-5 py-3">
+          <span class="h-3 w-3 rounded-full bg-[color:var(--accent)] border border-[color:var(--line)]"></span>
+          <span class="h-3 w-3 rounded-full bg-[color:var(--lavender)] border border-[color:var(--line)]"></span>
+          <span class="h-3 w-3 rounded-full border border-[color:var(--line)]"></span>
+          <span class="label-mono ml-3 text-[color:var(--text-subtle)]">hesdin.js</span>
+        </div>
+        <pre data-code-card class="overflow-x-auto whitespace-pre px-5 pb-16 pt-6 text-[13px] leading-7 sm:text-sm" style="font-family: 'JetBrains Mono', monospace" aria-label={`const hesdin = { role: "${t.hero.card.role}", builds: [${cardBuilds.join(', ')}], based: "Makassar, ID", status: "${t.hero.card.status}" }`}><code><span class="tok-kw">const</span> <span class="tok-var">hesdin</span> <span class="tok-pn">= {"{"}</span>
+  <span class="tok-prop">role</span><span class="tok-pn">:</span> <span class="tok-str">"{t.hero.card.role}"</span><span class="tok-pn">,</span>
+  <span class="tok-prop">builds</span><span class="tok-pn">: [</span>
+{cardBuilds.map((n) => (<Fragment>{"    "}<span class="tok-str">"{n}"</span><span class="tok-pn">,</span>{"\n"}</Fragment>))}  <span class="tok-pn">],</span>
+  <span class="tok-prop">based</span><span class="tok-pn">:</span> <span class="tok-str">"Makassar, ID"</span><span class="tok-pn">,</span>
+  <span class="tok-prop">status</span><span class="tok-pn">:</span> <span class="tok-str">"{t.hero.card.status}"</span> <span class="text-[color:var(--accent)]">●</span>
+<span class="tok-pn">{"}"};</span></code></pre>
       </div>
       <!-- rotating sticker -->
-      <div class="absolute -bottom-8 -left-6 flex h-28 w-28 items-center justify-center rounded-full border-2 border-[color:var(--line)] bg-[color:var(--accent)] text-[#15120f] shadow-[4px_4px_0_var(--line)] sm:-left-10 sm:h-32 sm:w-32">
+      <div class="absolute -bottom-8 -right-4 flex h-32 w-32 items-center justify-center rounded-full border-2 border-[color:var(--line)] bg-[color:var(--accent)] text-[#15120f] shadow-[4px_4px_0_var(--line)] sm:-right-8 sm:h-40 sm:w-40">
         <svg viewBox="0 0 100 100" class="spin-slow absolute inset-0 h-full w-full" aria-hidden="true">
-          <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
-          <text font-size="9.5" font-weight="700" letter-spacing="2.2" fill="currentColor" style="font-family: 'JetBrains Mono', monospace">
-            <textPath href="#circ">LARAVEL • VUE • FLUTTER • ASTRO •</textPath>
+          <defs><path id="circ" d="M50,50 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" /></defs>
+          <text font-size="6.5" font-weight="700" letter-spacing="0.5" textLength="262" lengthAdjust="spacing" fill="currentColor" style="font-family: 'JetBrains Mono', monospace">
+            <textPath href="#circ">PHP • LARAVEL • VUE • SVELTE • FLUTTER • ASTRO • GOLANG •</textPath>
           </text>
         </svg>
-        <span class="font-display text-3xl font-extrabold">2022</span>
+        <span class="relative flex flex-col items-center leading-none">
+          <span class="label-mono text-[10px] font-bold uppercase tracking-widest" data-i18n="hero.since">{t.hero.since}</span>
+          <span class="mt-1 font-display text-3xl font-extrabold">2021</span>
+        </span>
       </div>
       </div>
     </div>
   </div>
 
   <!-- Tech marquee -->
-  <div class="relative mt-24 -rotate-1 border-y-2 border-[color:var(--line)] bg-[color:var(--accent)] py-4 text-[#15120f]">
+  <div class="relative mt-24 border-y-2 border-[color:var(--line)] bg-[color:var(--accent)] py-1.5 text-[#15120f]">
     <div class="marquee-container">
       <div class="marquee-track" aria-hidden="true">
         {[...techs, ...techs].map((name) => (
-          <span class="flex items-center whitespace-nowrap px-6 font-display text-2xl font-extrabold uppercase tracking-tight">
+          <span class="flex items-center whitespace-nowrap px-4 font-display text-sm font-extrabold uppercase tracking-tight">
             {name}
-            <span class="ml-12 text-xl">✦</span>
+            <span class="ml-8 text-xs">✦</span>
           </span>
         ))}
       </div>

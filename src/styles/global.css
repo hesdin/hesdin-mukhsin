@@ -32,6 +32,9 @@
   --button-primary-hover: #2a2a2a;
   --shadow-strong: rgba(13, 13, 13, 0.25);
   --shadow-soft: rgba(13, 13, 13, 0.15);
+  --tok-kw: #6d3fd6;
+  --tok-prop: #1f6f8b;
+  --tok-str: #2a7d00;
   color-scheme: light;
 }
 
@@ -58,6 +61,9 @@
   --button-primary-hover: #ffffff;
   --shadow-strong: rgba(0, 0, 0, 0.6);
   --shadow-soft: rgba(0, 0, 0, 0.4);
+  --tok-kw: #cdbdff;
+  --tok-prop: #8fd3ff;
+  --tok-str: #ccff00;
   color-scheme: dark;
 }
 
@@ -163,6 +169,30 @@
     content: '> ';
     color: var(--accent-text);
   }
+
+  /* Blinking block caret for the typed hero sentence */
+  .code-caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    margin: 0 -0.55em 0 0.05em;
+    vertical-align: text-bottom;
+    background: var(--accent);
+    animation: caret-blink 1s steps(1) infinite;
+  }
+  .code-caret-inline {
+    margin: 0 0.15em 0 0.05em;
+  }
+  @keyframes caret-blink {
+    50% { opacity: 0; }
+  }
+
+  /* Syntax colours for the hero code card */
+  .tok-kw { color: var(--tok-kw); }
+  .tok-prop { color: var(--tok-prop); }
+  .tok-str { color: var(--tok-str); }
+  .tok-pn { color: var(--text-subtle); }
+  .tok-var { color: var(--text); }
 
   .serif-italic {
     font-family: 'Playfair Display', Georgia, serif;
@@ -340,7 +370,8 @@
     transform: none;
   }
   .marquee-track,
-  .spin-slow {
+  .spin-slow,
+  .code-caret {
     animation: none !important;
   }
 }

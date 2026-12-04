@@ -37,6 +37,8 @@ export const content = {
       freelanceDescription:
         "I work online, so wherever you are is fine. Tell me what you need, even in rough words, and we will figure out the right solution together.",
       hireMe: "Contact Me",
+      since: "Since",
+      card: { role: "Freelance Web Developer", status: "Open for new projects", statuses: ["Open for new projects", "Happy to chat first", "Working online from Makassar"] },
     },
     techStack: [
       { name: "Website" },
@@ -166,6 +168,13 @@ export const content = {
         "Hi, I'm Hesdin, a freelance web developer from Makassar. I help business owners, government offices, organizations, and individuals turn manual work into something digital that is tidy, safe, and easy to use.",
         "I work remotely and keep you updated in plain language, so you always know what I am doing and never have to guess.",
       ],
+      stepsTitle: "How we work together",
+      steps: [
+        { title: "Talk", desc: "Tell me what you need in everyday words." },
+        { title: "Design", desc: "I show a plan and a rough look before building." },
+        { title: "Build", desc: "I build it and update you along the way." },
+        { title: "Launch", desc: "You get a working result, plus help after it goes live." },
+      ],
       ctaPrimary: "Download My CV",
       resumeUrl: "/resume.pdf",
       ctaSecondary: "Contact Me",
@@ -274,11 +283,13 @@ export const content = {
       freelanceDescription:
         "Saya kerja online, jadi Anda di mana pun tidak masalah. Ceritakan saja kebutuhan Anda dengan bahasa sehari-hari, nanti kita cari solusinya bersama.",
       hireMe: "Hubungi Saya",
+      since: "Sejak",
+      card: { role: "Freelance Web Developer", status: "Terima project baru", statuses: ["Terima project baru", "Siap diajak diskusi", "Kerja online dari Makassar"] },
     },
     techStack: [
       { name: "Website" },
       { name: "Toko Online" },
-      { name: "Aplikasi HP" },
+      { name: "Aplikasi Mobile" },
       { name: "Sistem Pemesanan" },
       { name: "Manajemen Stok" },
       { name: "Laporan Otomatis" },
@@ -306,7 +317,7 @@ export const content = {
           icon: "backend",
         },
         {
-          title: "Aplikasi HP (Android & iPhone)",
+          title: "Aplikasi Mobile (Android & iPhone)",
           description:
             "Satu aplikasi yang bisa dipakai di Android dan iPhone sekaligus, jadi biayanya lebih hemat. Mudah dipakai, lancar, dan gampang dikembangkan nanti.",
           icon: "design",
@@ -391,7 +402,7 @@ export const content = {
         {
           title: "Mobile UI",
           description:
-            "Contoh tampilan aplikasi HP yang mudah dipahami dan cepat dipakai.",
+            "Contoh tampilan aplikasi mobile yang mudah dipahami dan cepat dipakai.",
           image: "/images/gallery/mobile-ui.webp",
         },
       ],
@@ -402,6 +413,13 @@ export const content = {
       paragraphs: [
         "Halo, saya Hesdin, freelance web developer dari Makassar. Saya membantu pemilik usaha, instansi pemerintahan, organisasi, dan perorangan mengubah pekerjaan manual menjadi sesuatu yang digital, rapi, aman, dan mudah dipakai.",
         "Saya bekerja jarak jauh (remote) dan rutin memberi kabar dengan bahasa yang mudah dipahami, jadi Anda selalu tahu apa yang sedang saya kerjakan dan tidak perlu menebak-nebak.",
+      ],
+      stepsTitle: "Cara kita bekerja sama",
+      steps: [
+        { title: "Ngobrol", desc: "Ceritakan kebutuhan Anda dengan bahasa sehari-hari." },
+        { title: "Rancang", desc: "Saya tunjukkan rencana dan gambaran tampilan sebelum dibuat." },
+        { title: "Bangun", desc: "Saya kerjakan dan rutin memberi kabar perkembangannya." },
+        { title: "Rilis", desc: "Hasil siap dipakai, dan saya bantu setelah online." },
       ],
       ctaPrimary: "Unduh CV Saya",
       resumeUrl: "/resume.pdf",
@@ -419,7 +437,7 @@ export const content = {
         {
           question: "Apa bedanya website dan aplikasi?",
           answer:
-            "Website dibuka lewat browser (Chrome, Safari) dan cocok untuk profil, halaman informasi, katalog, atau toko online. Aplikasi HP dipasang dari Play Store atau App Store dan cocok untuk hal yang sering dipakai pelanggan. Kalau masih bingung, kita bahas dulu mana yang paling pas dan paling hemat.",
+            "Website dibuka lewat browser (Chrome, Safari) dan cocok untuk profil, halaman informasi, katalog, atau toko online. Aplikasi Mobile dipasang dari Play Store atau App Store dan cocok untuk hal yang sering dipakai pelanggan. Kalau masih bingung, kita bahas dulu mana yang paling pas dan paling hemat.",
         },
         {
           question: "Berapa biaya dan berapa lama pengerjaannya?",
@@ -460,7 +478,7 @@ export const content = {
           "Website (usaha, instansi, organisasi, atau pribadi)",
           "Toko online",
           "Sistem untuk operasional (pesanan, stok, laporan)",
-          "Aplikasi HP (Android & iPhone)",
+          "Aplikasi Mobile (Android & iPhone)",
           "Memperbaiki atau mengembangkan sistem yang sudah ada",
           "Belum tahu, butuh saran",
         ],

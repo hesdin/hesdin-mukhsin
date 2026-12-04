@@ -1,8 +1,8 @@
 ---
-title: "Website atau Aplikasi HP: Mana yang Anda Butuhkan?"
+title: "Website atau Aplikasi Mobile: Mana yang Anda Butuhkan?"
 date: 2026-11-18
 excerpt: "Banyak orang bingung memilih. Ini cara sederhana untuk menentukan mana yang lebih pas dan lebih hemat."
-tags: ["Website", "Aplikasi HP", "Bisnis"]
+tags: ["Website", "Aplikasi Mobile", "Bisnis"]
 ---
 
 Pertanyaan yang paling sering saya dengar dari klien adalah: "Saya sebaiknya buat website atau aplikasi?" Jawabannya tergantung siapa yang akan memakainya dan seberapa sering.
@@ -18,7 +18,7 @@ Website dibuka lewat Chrome, Safari, atau browser lain tanpa perlu dipasang. Coc
 
 Keuntungannya, biayanya biasanya lebih terjangkau dan orang bisa menemukannya lewat Google.
 
-## Aplikasi HP: dipasang dari Play Store atau App Store
+## Aplikasi Mobile: dipasang dari Play Store atau App Store
 
 Aplikasi cocok kalau pelanggan atau karyawan Anda memakainya hampir setiap hari, misalnya untuk absensi, memesan makanan berulang kali, atau mengumpulkan poin member. Aplikasi bisa mengirim notifikasi langsung ke HP.
 
