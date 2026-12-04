@@ -3,7 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection, render } from 'astro:content';
+import ArticleFooter from '../../components/ArticleFooter.astro';
 import { content } from '../../data/content.js';
+import { getCategory } from '../../data/categories.js';
 
 export async function getStaticPaths() {
   const postsEn = await getCollection('blogEn');
@@ -24,6 +26,24 @@ const postId = postsId.find(p => p.id === slug);
 if (!postEn) return Astro.redirect('/blog');
 
 const t = content.id;
+
+// Related: same category first, then newest of the rest. Max 2.
+const pickRelated = (posts) => {
+  const others = posts
+    .filter((p) => p.id !== slug)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const cat = (postId ?? postEn).data.category;
+  const same = others.filter((p) => p.data.category === cat);
+  const rest = others.filter((p) => p.data.category !== cat);
+  return [...same, ...rest].slice(0, 2).map((p) => ({
+    id: p.id,
+    title: p.data.title,
+    excerpt: p.data.excerpt,
+    category: p.data.category,
+  }));
+};
+const relatedId = pickRelated(postsId);
+const relatedEn = pickRelated(postsEn);
 const { Content: ContentEn } = postEn ? await render(postEn) : { Content: null };
 const { Content: ContentId } = postId ? await render(postId) : { Content: null };
 
@@ -52,6 +72,7 @@ const encodedTitle = encodeURIComponent(postEn.data.title);
                 {postId.data.title}
               </h1>
               <div class="mt-4 flex flex-wrap gap-2">
+                <a href={`/blog/kategori/${postId.data.category}`} class="chip is-active">{getCategory(postId.data.category)?.labels.id}</a>
                 {postId.data.tags.map((tag) => (
                   <span class="chip">
                     {tag}
@@ -61,6 +82,7 @@ const encodedTitle = encodeURIComponent(postEn.data.title);
               <div class="prose prose-lg mt-10 text-[color:var(--text-muted)]">
                 <ContentId />
               </div>
+              <ArticleFooter lang="id" title={postId.data.title} related={relatedId} />
             </>
           )}
         </div>
@@ -73,6 +95,7 @@ const encodedTitle = encodeURIComponent(postEn.data.title);
             {postEn.data.title}
           </h1>
           <div class="mt-4 flex flex-wrap gap-2">
+            <a href={`/blog/kategori/${postEn.data.category}`} class="chip is-active">{getCategory(postEn.data.category)?.labels.en}</a>
             {postEn.data.tags.map((tag) => (
               <span class="chip">
                 {tag}
@@ -82,6 +105,7 @@ const encodedTitle = encodeURIComponent(postEn.data.title);
           <div class="prose prose-lg mt-10 text-[color:var(--text-muted)]">
             <ContentEn />
           </div>
+          <ArticleFooter lang="en" title={postEn.data.title} related={relatedEn} />
         </div>
 
         <hr class="mt-12 border-t-2 border-dashed border-[color:var(--line)]" />

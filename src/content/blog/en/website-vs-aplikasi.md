@@ -2,6 +2,7 @@
 title: "Website or Phone App: Which Do You Need?"
 date: 2026-11-18
 excerpt: "Many people are unsure which to pick. Here is a simple way to decide which one fits better and costs less."
+category: "website-aplikasi"
 tags: ["Website", "Mobile App", "Business"]
 ---
 

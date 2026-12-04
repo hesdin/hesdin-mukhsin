@@ -2,6 +2,7 @@
 title: "How Much Does a Website Cost and How Long Does It Take?"
 date: 2026-10-22
 excerpt: "Website prices can differ a lot. Learn what affects the price and the time it takes."
+category: "website-aplikasi"
 tags: ["Pricing", "Website", "Tips"]
 ---
 

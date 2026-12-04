@@ -1,0 +1,44 @@
+---
+import { content } from '../data/content.js';
+import { getCategory } from '../data/categories.js';
+
+interface Related {
+  id: string;
+  title: string;
+  excerpt: string;
+  category: string;
+}
+interface Props {
+  lang: 'id' | 'en';
+  title: string;
+  related: Related[];
+}
+
+const { lang, title, related } = Astro.props;
+const b = content[lang].blog;
+const message = b.ctaMessage.replace('{title}', title);
+const waHref = `https://wa.me/6285398737159?text=${encodeURIComponent(message)}`;
+---
+
+<aside class="brut mt-14 p-6 sm:p-8">
+  <h2 class="text-xl font-extrabold sm:text-2xl">{b.ctaTitle}</h2>
+  <p class="mt-2 text-sm leading-6 text-[color:var(--text-muted)]">{b.ctaText}</p>
+  <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn btn-accent mt-5">
+    <span>{b.ctaButton}</span> <span aria-hidden="true">↗</span>
+  </a>
+</aside>
+
+{related.length > 0 && (
+  <section class="mt-14" aria-label={b.relatedTitle}>
+    <h2 class="label-mono text-[color:var(--accent-text)]">{b.relatedTitle}</h2>
+    <div class="mt-5 grid gap-5 sm:grid-cols-2">
+      {related.map((r) => (
+        <a href={`/blog/${r.id}`} class="brut brut-hover block p-5">
+          <p class="label-mono text-[color:var(--text-subtle)]">{getCategory(r.category)?.labels[lang]}</p>
+          <p class="mt-2 text-lg font-extrabold leading-snug">{r.title}</p>
+          <p class="mt-2 text-sm leading-6 text-[color:var(--text-muted)]">{r.excerpt}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

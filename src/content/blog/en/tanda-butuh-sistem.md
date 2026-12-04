@@ -2,6 +2,7 @@
 title: "5 Signs Your Work Needs a Digital System"
 date: 2026-09-30
 excerpt: "If you notice any of these, it may be time to replace manual work with a tidier system."
+category: "bisnis-umkm"
 tags: ["System", "Efficiency", "Digitalization"]
 ---
 

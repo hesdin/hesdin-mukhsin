@@ -2,6 +2,7 @@
 title: "Berapa Biaya dan Lama Membuat Website? Ini Penjelasannya"
 date: 2026-10-22
 excerpt: "Biaya website bisa sangat berbeda. Kenali hal-hal yang memengaruhi harga dan waktu pengerjaannya."
+category: "website-aplikasi"
 tags: ["Harga", "Website", "Tips"]
 ---
 

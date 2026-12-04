@@ -2,6 +2,7 @@
 title: "Website atau Aplikasi Mobile: Mana yang Anda Butuhkan?"
 date: 2026-11-18
 excerpt: "Banyak orang bingung memilih. Ini cara sederhana untuk menentukan mana yang lebih pas dan lebih hemat."
+category: "website-aplikasi"
 tags: ["Website", "Aplikasi Mobile", "Bisnis"]
 ---
 

@@ -2,6 +2,7 @@
 title: "5 Tanda Pekerjaan Anda Sudah Butuh Sistem Digital"
 date: 2026-09-30
 excerpt: "Kalau mengalami salah satu hal ini, mungkin sudah saatnya pekerjaan manual diganti sistem yang lebih rapi."
+category: "bisnis-umkm"
 tags: ["Sistem", "Efisiensi", "Digitalisasi"]
 ---
 
