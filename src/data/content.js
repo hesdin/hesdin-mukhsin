@@ -42,7 +42,7 @@ export const content = {
     },
     techStack: [
       { name: "Website" },
-      { name: "Online Store" },
+      { name: "Digital System" },
       { name: "Mobile App" },
       { name: "Ordering System" },
       { name: "Stock Management" },
@@ -125,7 +125,7 @@ export const content = {
           description:
             "An online market that connects small businesses and shops with business buyers. It has a product catalog, promos, direct chat, and online payment.",
           image: "/images/projects/marketplace.webp",
-          link: "https://marketplace.hesdin.cloud/",
+          link: "https://pkksulselmart.store/",
           tags: ["Online Store", "Buy & Sell", "Small Business"],
         },
       ],
@@ -288,7 +288,7 @@ export const content = {
     },
     techStack: [
       { name: "Website" },
-      { name: "Toko Online" },
+      { name: "Sistem Digital" },
       { name: "Aplikasi Mobile" },
       { name: "Sistem Pemesanan" },
       { name: "Manajemen Stok" },
@@ -371,7 +371,7 @@ export const content = {
           description:
             "Pasar online yang menghubungkan UMKM dan toko dengan pembeli bisnis. Ada katalog produk, promo, chat langsung, dan pembayaran online.",
           image: "/images/projects/marketplace.webp",
-          link: "https://marketplace.hesdin.cloud/",
+          link: "https://pkksulselmart.store/",
           tags: ["Toko Online", "Jual Beli", "UMKM"],
         },
       ],
